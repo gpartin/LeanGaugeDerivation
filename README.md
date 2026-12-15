@@ -5,6 +5,11 @@ original C19 wedge energy contains a complex overlap. Its magnitude can vanish.
 Normalizing the overlap on nonzero edges gives an example with a nontrivial
 loop phase. Direct frame changes cancel around every loop.
 
+The component subspace survives position Verlet when the length of χ is
+allowed to change. The raw overlap produces an infinitesimal phase term
+on smooth unit-frame paths. Even all projected square phases together
+cannot reconstruct the native potential. [Read the derivation](DYNAMICS.md).
+
 The Maxwell calculation starts from an additional real link potential and
 field action. Deriving those dynamics or a charge value from the two native
 fields remains open. See the [adversarial checks](RED_TEAM.md).
@@ -99,8 +104,7 @@ For a directed bond of weight w from x to y Lean proves
     V_wedge = w/2 ( |uₓ|² + |uᵧ|² − 2 Re(conj(uₓ) z uᵧ) )
     |z|² + |det[Z(pₓ),Z(pᵧ)]|² = 1.
 
-The choice of fields is an assumption. No preservation by time evolution
-is proved. Replacing z by its phase can change the energy. Flipping both
+The fixed radius is a restriction. Section 7 allows it to evolve. Replacing z by its phase can change the energy. Flipping both
 fields at just one endpoint preserves the wedge but costs 722w in the
 χ spring in the example `spring_gap`.
 
@@ -162,6 +166,12 @@ records the needed slices and four sample equalities per rectangle.
 This is a consistency and limit-passage theorem. It supplies no existence,
 stability or convergence guarantee for arbitrary sequences of lattice solutions.
 
+## 7–9. Variable radius, native phase and the energy obstruction
+
+[Dynamic polarization](DYNAMICS.md) traces the full force to an invariant
+component subspace, derives the coupled radial and orientation updates,
+and separates the first-order connection from the field-energy question.
+
 ## Reproduction and sources
 
 Install elan, Python 3 and Git. From a fresh clone run
@@ -170,7 +180,7 @@ Install elan, Python 3 and Git. From a fresh clone run
     python verify.py
 
 The toolchain is Lean 4.35.0-rc2. The first command downloads Mathlib's
-compiled cache. The verifier runs five numerical stress tests, builds the
+compiled cache. The verifier runs nine numerical stress tests, builds the
 modules, audits the compiled declarations and checks [Audit.lean](Audit.lean).
 Allowed foundations are propext, Classical.choice and Quot.sound.
 The environment checker adapts the MIT-licensed Dirac checker.

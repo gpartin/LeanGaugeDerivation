@@ -8,3 +8,6 @@ public import LeanGauge.SmoothLimit
 public import LeanGauge.Source
 public import LeanGauge.Continuity
 public import LeanGauge.NativeOverlap
+public import LeanGauge.Split
+public import LeanGauge.NativeConnection
+public import LeanGauge.SquareEnergy

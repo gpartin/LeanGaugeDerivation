@@ -74,5 +74,65 @@ class GaugeTests(TestCase):
         self.assertAlmostEqual(phase(q, field), phase(2*q, field/2))
 
 
+    def test_full_potential_normal_forces(self):
+        # Three unequal sites, signed complex data and directed unequal weights.
+        psi = [[0j, 0j, u] for u in [0.7j, 0.3-0.4j, -1]]
+        chi = [[18, 2j, 0j], [2+1j, 18j, 0j], [12, -15j, 0j]]
+        def energy():
+            total = 0
+            for x, y in zip(chi, psi):
+                a, b = norm2(x), norm2(y)
+                total += (a-361)**6/(4*19**8) + a*b/2 + b*b/4
+            for i, j, w in [(0, 1, 2), (2, 0, 1), (1, 2, 2), (0, 2, 1)]:
+                wi, wj = wedge(chi[i], psi[i]), wedge(chi[j], psi[j])
+                total += w/2 * (norm2([a-b for a,b in zip(wi,wj)])/361 +
+                                norm2([a-b for a,b in zip(chi[i],chi[j])]))
+            return total
+        for site in range(3):
+            for v, k in [(psi, 0), (psi, 1), (chi, 2)]:
+                for d in (0.001, 0.001j):
+                    v[site][k] = d
+                    plus = energy()
+                    v[site][k] = -d
+                    minus = energy()
+                    v[site][k] = 0j
+                    self.assertAlmostEqual(plus, minus, places=10)
+        # In-plane derivative must remain detectable.
+        chi[0][0] = 18.001
+        plus = energy()
+        chi[0][0] = 17.999
+        self.assertGreater(abs(plus - energy()), 0.001)
+
+    def test_radial_angular_split(self):
+        zm, z = (0.6, 0.8j), (0.8j, -0.6)
+        a, rm, r, h = (1+3j, -2j), 18.9, 19.1, 0.05
+        x = [2*r*c-rm*m+h*h*f for c,m,f in zip(z,zm,a)]
+        rp = sqrt(norm2(x))
+        zp = [c/rp for c in x]
+        def dot(v):
+            return overlap(z, v).real
+        def tangent(v, i):
+            return v[i]-dot(v)*z[i]
+        self.assertAlmostEqual(rp-2*r+rm, h*h*dot(a)+rp*(1-dot(zp))+rm*(1-dot(zm)))
+        for i in range(2):
+            self.assertAlmostEqual(rp*tangent(zp,i)+rm*tangent(zm,i),h*h*tangent(a,i))
+
+    def test_raw_connection(self):
+        def sample(t):
+            return 0.6*exp(2j*t), 0.8*exp(-3j*t)
+        def transported(t):
+            return overlap(sample(0),sample(t))*(2+1j+t)
+        h = 1e-5
+        rate = 0.36*2-0.64*3
+        self.assertAlmostEqual((transported(h)-transported(-h))/(2*h),
+                               1+1j*rate*(2+1j),places=8)
+
+    def test_flat_nonzero_spring(self):
+        signs = (1, 1, -1, 1)
+        links = [signs[i]*signs[(i+1)%4] for i in range(4)]
+        self.assertEqual(links[0]*links[1]*links[2]*links[3],1)
+        self.assertEqual(sum((19*signs[i]-19*signs[(i+1)%4])**2/2 for i in range(4)),1444)
+
+
 if __name__ == "__main__":
     main()

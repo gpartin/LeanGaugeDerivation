@@ -1,6 +1,6 @@
 # Scope and adversarial checks
 
-Run `python verify.py`. The five tests in `stress.py` independently evaluate
+Run `python verify.py`. The nine tests in `stress.py` independently evaluate
 examples with finite precision. The Lean proofs establish the exact identities.
 
 | Attempted inference | Check and outcome |
@@ -14,6 +14,23 @@ examples with finite precision. The Lean proofs establish the exact identities.
 | The continuum theorem proves convergence of solutions | `smooth_maxwell` assumes positive spacings tending to zero, exact smooth samples, stationarity and a converging source. Interpreting all slices as one field requires compatibility. |
 | Charge is predicted | Rescaling q and A inversely leaves the matter phase unchanged. The link calculation cannot fix q. |
 
-The polarization is a selected family of states. A derivation of native
-electromagnetism would still need dynamical closure, an effective field action,
-a source identified with matter and an independently justified normalization.
+## Dynamic polarization checks
+
+* A fixed radius fails even on uniform data. The exact next real component
+  at two identical starting positions is 19(1 − h²u²). At hu = 1 it vanishes.
+* The component subspace is closed under the defined centered update for
+  arbitrary finite bonds. Independent finite differences at three unequal
+  sites test every excluded real and imaginary direction with a nonzero
+  in-plane derivative as a control.
+* The radial and orientation equations retain the bending terms. A numerical
+  test recombines them for a large orientation change. No bound on the step
+  size, numerical stability or continuum existence follows from closure.
+* Smooth native overlaps generate a first-order phase. The rotating-frame
+  test checks the sign numerically. The theorem concerns a prescribed path,
+  with no assertion that lattice solutions converge to such paths.
+* A flat square with two sign crossings has spring cost 1444 for unit
+  weights. The Lean argument covers any C19 sign cut with a crossing.
+
+See [the theorem map](DYNAMICS.md). A derivation of native electromagnetism
+still needs an effective field action, a physical current and charge
+normalization. Earlier conditional Maxwell results retain their hypotheses.
