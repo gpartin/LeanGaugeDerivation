@@ -1,6 +1,6 @@
 # Scope and adversarial checks
 
-Run `python verify.py`. The fourteen tests in `stress.py` independently evaluate
+Run `python verify.py`. The seventeen tests in `stress.py` independently evaluate
 examples with finite precision. The Lean proofs establish the exact identities.
 
 | Attempted inference | Check and outcome |
@@ -45,3 +45,17 @@ a nonuniform 3³ periodic grid, the long-wave symbol and a 2³ longitudinal
 counterexample. The last gives a current component of −912 with Ψ = 0.
 The exact [face-field statements](FACE_FIELDS.md) do not identify this
 source with a charged particle or assume the noncompact link action.
+
+## Matter current checks
+
+* Independently vary the two endpoint phases of a complex wedge bond.
+  Check its finite difference, reversed orientation and unit-rate link derivative.
+* On a nonuniform periodic 3³ grid, obtain matter accelerations by central
+  differences of the incident energy. Check local and summed charge balance
+  and three face-routing conventions. Reversing the global axis order swaps
+  the two reciprocal paths. Sending both orientations along the same path
+  changes individual face values while preserving divergence.
+* Differentiate the on-site energy in the uniform neutral example. Confirm
+  the sign of the face response and the quarter-turn time-link charge.
+* See [the formal comparison](NOETHER.md) for the periodic total-charge
+  obstruction, the neutral counterexample and the conjugation test.

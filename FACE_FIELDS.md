@@ -138,6 +138,6 @@ with a source that always vanishes in the absence of matter.
 
 Can additional dynamical constraints select a sector where longitudinal
 and radial responses are controlled and the remaining current equals
-the independently derived matter current? That requires a separate
-matter conservation calculation and a comparison on the same solutions.
+the independently derived matter current? The [matter conservation calculation](NOETHER.md) now excludes a
+universal identification and specifies necessary restrictions.
 The present results supply no value for electric charge.

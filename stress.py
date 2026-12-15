@@ -236,5 +236,97 @@ class GaugeTests(TestCase):
                     if d[2] and sum(map(abs,d)) <= 2)
         self.assertEqual(total,-912)
 
+    def test_phase_work_and_link_current(self):
+        # Deliberately asymmetric angles. A constant phase should cost zero.
+        c = [[18+1j, 2, -0.5j], [2-1j, 18j, 1]]
+        p = [[0.5, 1j, 2], [-0.4j, 2, 1+1j]]
+        a,b,w = 0.7,-0.3,2
+        x,y = [wedge(v,u) for v,u in zip(c,p)]
+        def value(g,h):
+            return w/(2*361)*norm2([h*v-g*u for u,v in zip(x,y)])
+        def central(f):
+            return (f(1e-5)-f(-1e-5))/2e-5
+        j = -w/361*overlap(x,y).imag
+        self.assertGreater(abs(j), 0.01)
+        self.assertAlmostEqual(value(1,1),value(exp(1.7j),exp(1.7j)))
+        self.assertAlmostEqual(central(lambda t:value(exp(1j*a*t),exp(1j*b*t))), (a-b)*j)
+        self.assertAlmostEqual(central(lambda t:value(1,exp(-1j*t))),j)
+        self.assertAlmostEqual(-w/361*overlap(y,x).imag,-j)
+
+    def test_noether_update_and_diagonal_routes(self):
+        from itertools import product
+        rng = Random(7301)
+        points = list(product(range(3),repeat=3))
+        offsets = [(d,3-sum(map(abs,d))) for d in product((-1,0,1),repeat=3)
+                   if 1 <= sum(map(abs,d)) <= 2]
+        def xyz():
+            return [complex(rng.uniform(-1,1),rng.uniform(-1,1)) for _ in range(3)]
+        chi = {x:xyz() for x in points}
+        for x in points:
+            chi[x][2] += 19
+        p = {x:xyz() for x in points}
+        prev = {x:xyz() for x in points}
+        def move(x,d):
+            return tuple((a+b)%3 for a,b in zip(x,d))
+        def shift(x,i,s):
+            return move(x,tuple(s*(j==i) for j in range(3)))
+        def potential(x):
+            r = norm2(p[x])
+            v = norm2(chi[x])*r/2+r*r/4
+            u = wedge(chi[x],p[x])
+            for d,w in offsets:
+                y = move(x,d)
+                v += w/361*norm2([a-b for a,b in zip(u,wedge(chi[y],p[y]))])
+            return v
+        h = 0.01
+        nextp = {}
+        for x in points:
+            grad = []
+            for j in range(3):
+                old = p[x][j]
+                deriv = 0j
+                for z in (1,1j):
+                    p[x][j] = old+1e-5*z
+                    upper = potential(x)
+                    p[x][j] = old-1e-5*z
+                    deriv += z*(upper-potential(x))/2e-5
+                    p[x][j] = old
+                grad.append(deriv)
+            nextp[x] = [2*a-b-h*h*g for a,b,g in zip(p[x],prev[x],grad)]
+        residual = {x:(overlap(p[x],nextp[x]).imag-overlap(prev[x],p[x]).imag)/h**2
+                    for x in points}
+        self.assertGreater(max(map(abs,residual.values())),1)
+        self.assertAlmostEqual(sum(residual.values()),0,delta=2e-6)
+        routes = []
+        for order in ((0,1,2),(2,1,0),None):
+            flow = {(x,i):0 for x in points for i in range(3)}
+            for x in points:
+                for d,w in offsets:
+                    y = move(x,d)
+                    j = -w/361*overlap(wedge(chi[x],p[x]),wedge(chi[y],p[y])).imag
+                    pos = x
+                    # With the third convention both orientations use the same path.
+                    path = order if order is not None else ((0,1,2) if x<y else (2,1,0))
+                    for i in path:
+                        nxt = shift(pos,i,d[i])
+                        flow[pos if d[i]>0 else nxt,i] += d[i]*j
+                        pos = nxt
+                    self.assertEqual(pos,y)
+            for x in points:
+                div = sum(flow[x,i]-flow[shift(x,i,-1),i] for i in range(3))
+                self.assertAlmostEqual(div+residual[x],0,delta=2e-6)
+            routes.append(flow)
+        # A global order reversal only swaps the two paths on reciprocal C19.
+        self.assertLess(max(abs(v-routes[1][k]) for k,v in routes[0].items()),1e-12)
+        self.assertGreater(max(abs(v-routes[2][k]) for k,v in routes[0].items()),0.1)
+
+    def test_matter_comparison(self):
+        def site(r):
+            return (r*r-361)**6/(4*19**8) + r*r/2 + 0.25
+        reaction = -(site(19+1e-5)-site(19-1e-5))/2e-5
+        self.assertAlmostEqual(reaction,-19)
+        self.assertEqual(overlap([1],[1]).imag,0)
+        self.assertEqual(overlap([-1j],[1]).imag,1)
+
 if __name__ == "__main__":
     main()

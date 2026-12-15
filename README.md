@@ -17,6 +17,12 @@ conserved effective source. That source can survive at zero matter.
 The earlier noncompact link calculation in section 6 assumes an added
 field action. Identifying a physical electric current and charge remains open. See the [adversarial checks](RED_TEAM.md).
 
+[Noether current and the Maxwell source](NOETHER.md) derives a separately
+conserved matter charge and compares the two prescriptions on the same
+states. Their opposite behavior under complex conjugation excludes a
+universal nonzero proportionality. The uniform neutral example also
+rules out matching all currents by restricting only the total charge.
+
 ## How this builds on LeanDiracDerivation
 
 Lake fetches the [pinned source](https://github.com/gpartin/LeanDiracDerivation/tree/b8e8807cbb5661446389094e208c5684befb2c74).
@@ -183,7 +189,7 @@ Install elan, Python 3 and Git. From a fresh clone run
     python verify.py
 
 The toolchain is Lean 4.35.0-rc2. The first command downloads Mathlib's
-compiled cache. The verifier runs fourteen numerical stress tests, builds the
+compiled cache. The verifier runs seventeen numerical stress tests, builds the
 modules, audits the compiled declarations and checks [Audit.lean](Audit.lean).
 Allowed foundations are propext, Classical.choice and Quot.sound.
 The environment checker adapts the MIT-licensed Dirac checker.
