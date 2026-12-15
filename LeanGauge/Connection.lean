@@ -26,7 +26,8 @@ theorem phase_unit (k h : ℝ) : ‖parallelPhase k h‖ = 1 := by
 theorem transported_derivative (f : ℝ → ℂ) (v : ℂ) (k : ℝ)
     (hf : HasDerivAt f v 0) :
     HasDerivAt (fun h => parallelPhase k h * f h) (v - I * k * f 0) 0 := by
-  have he := ((Complex.ofRealCLM.hasDerivAt : HasDerivAt Complex.ofRealCLM _ (0 : ℝ)).const_mul (-I * (k : ℂ))).cexp
+  have he := ((Complex.ofRealCLM.hasDerivAt :
+    HasDerivAt Complex.ofRealCLM _ (0 : ℝ)).const_mul (-I * (k : ℂ))).cexp
   convert he.mul hf using 1
   · funext x
     rfl
@@ -36,7 +37,8 @@ theorem transported_derivative (f : ℝ → ℂ) (v : ℂ) (k : ℝ)
 theorem momentum_shift (p q a : ℝ) (z : ℂ) :
     HasDerivAt (fun h => parallelPhase (q*a) h * (Complex.exp (I*p*h) * z))
       (I*(p-q*a)*z) (0 : ℝ) := by
-  have he := ((Complex.ofRealCLM.hasDerivAt : HasDerivAt Complex.ofRealCLM _ (0 : ℝ)).const_mul (I * (p : ℂ))).cexp
+  have he := ((Complex.ofRealCLM.hasDerivAt :
+    HasDerivAt Complex.ofRealCLM _ (0 : ℝ)).const_mul (I * (p : ℂ))).cexp
   have d : HasDerivAt (fun h : ℝ => Complex.exp (I*p*h)*z) (I*p*z) 0 := by
     simpa using he.mul_const z
   convert transported_derivative _ _ (q*a) d using 1

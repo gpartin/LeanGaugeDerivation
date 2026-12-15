@@ -49,6 +49,7 @@ def walk (L : S → S → Q) (x : S) : List S → Q
   | [] => 1
   | y :: ys => walk L y ys * L x y
 
+/-- Endpoint of the walk starting at x. -/
 def finish (x : S) : List S → S
   | [] => x
   | y :: ys => finish y ys

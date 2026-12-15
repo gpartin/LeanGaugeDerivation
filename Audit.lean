@@ -25,3 +25,8 @@ import LeanGauge.EnvironmentAudit
 #print axioms LeanGauge.sourced_equation
 #print axioms LeanGauge.discrete_continuity
 #print axioms LeanGauge.incident
+#print axioms LeanGauge.overlap_gap
+#print axioms LeanGauge.native_overlap
+#print axioms LeanGauge.spring_gap
+#print axioms LeanGauge.identity_variation
+#print axioms LeanGauge.shared_source

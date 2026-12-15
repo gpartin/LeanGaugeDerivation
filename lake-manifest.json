@@ -111,13 +111,16 @@
       "configFile": "lakefile.toml"
     },
     {
-      "type": "path",
+      "type": "git",
       "name": "LeanDiracDerivation",
       "scope": "",
-      "dir": "../dirac-real",
       "configFile": "lakefile.lean",
       "manifestFile": "lake-manifest.json",
-      "inherited": false
+      "inherited": false,
+      "url": "https://github.com/gpartin/LeanDiracDerivation.git",
+      "rev": "b8e8807cbb5661446389094e208c5684befb2c74",
+      "inputRev": "b8e8807cbb5661446389094e208c5684befb2c74",
+      "subDir": null
     }
   ],
   "name": "LeanGaugeDerivation",

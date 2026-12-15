@@ -1,14 +1,24 @@
 # The Dirac cube, local frames and the gauge-field question
 
-**Result.** The sphere of compatible imaginary units has a nontrivial Hopf bundle.
-Ordinary changes of frame around a closed lattice path cancel exactly. A projected
-comparison can give a measurable mathematical phase around a loop, but the rule
-for that comparison is extra input. An exact test on the existing C19 potential
-detects site-dependent signs of Ψ when χ is held fixed.
+**What does the original action supply?** On a specified polarized family the
+original C19 wedge energy contains a complex overlap. Its magnitude can vanish.
+Normalizing the overlap on nonzero edges gives an example with a nontrivial
+loop phase. Direct frame changes cancel around every loop.
 
-These are three different statements. The first concerns continuous choices over
-the whole orientation sphere. The second concerns products on a graph. The third
-concerns a specific transformation of the original fields. They are compatible.
+The Maxwell calculation starts from an additional real link potential and
+field action. Deriving those dynamics or a charge value from the two native
+fields remains open. See the [adversarial checks](RED_TEAM.md).
+
+## How this builds on LeanDiracDerivation
+
+Lake fetches the [pinned source](https://github.com/gpartin/LeanDiracDerivation/tree/b8e8807cbb5661446389094e208c5684befb2c74).
+The imported substrate is the sixth-power action with a χ spring. We use
+its actual definitions of the fields, wedge, bonds and C19 potential.
+`identity_variation` applies the imported `substrate_potential_hasDerivAt`
+to recover the same directional derivative for every identity-link state.
+Separately, the free cube's classification supplies the geometry below.
+Identifying a native polarization with a dynamical free spinor would require
+another theorem.
 
 ## 1. Hopf bundle of the actual Dirac coordinates
 
@@ -80,6 +90,20 @@ of Ψ alone for neutral χ and unchanged comparisons. It does not rule out a
 different symmetry, dynamical constraint, or an emergent low-energy theory.
 The original complex fields and the free spinor coordinates are distinct.
 
+[NativeOverlap](LeanGauge/NativeOverlap.lean) tests the unmodified interaction.
+For unit quaternions p = (a,b,c,d), put Z(p) = (a+ic,b+id).
+Choose χₓ = 19(Z₁(pₓ),Z₂(pₓ),0) and Ψₓ = (0,0,uₓ).
+For a directed bond of weight w from x to y Lean proves
+
+    z = Z(pₓ)† Z(pᵧ) = overlap(pₓ,pᵧ)
+    V_wedge = w/2 ( |uₓ|² + |uᵧ|² − 2 Re(conj(uₓ) z uᵧ) )
+    |z|² + |det[Z(pₓ),Z(pᵧ)]|² = 1.
+
+The choice of fields is an assumption. No preservation by time evolution
+is proved. Replacing z by its phase can change the energy. Flipping both
+fields at just one endpoint preserves the wedge but costs 722w in the
+χ spring in the example `spring_gap`.
+
 [Coupling](LeanGauge/Coupling.lean) replaces the wedge difference by
 L(x,y) W(y) − W(x), where W = χ ∧ Ψ. If Ψ(x) changes by the unit g(x) and
 L changes to g(x)L(x,y)/g(y), the full modified spatial potential is invariant.
@@ -121,8 +145,9 @@ matter bond. For a source component u and already transported target w,
 the derivative of |exp(−ikt)w − u|² is
 2k(Re(w) Im(u) − Im(w) Re(u)) at t = 0. Sum over the three wedge
 components and apply the bond weight. `sourced_equation` identifies this
-response with the source in a one-variable stationarity test. A shared
-link requires summing every affected directed contribution. This example
+response with the source in a one-variable stationarity test. `shared_source`
+sums the derivatives for any finite collection of affected directed bonds
+with supplied signed rates. This calculation
 does not assemble a full matter action or identify the electron current.
 
 [SmoothLimit](LeanGauge/SmoothLimit.lean) proves a double mean-value
@@ -139,15 +164,17 @@ stability or convergence guarantee for arbitrary sequences of lattice solutions.
 
 ## Reproduction and sources
 
-Use Lean 4.35.0-rc2 with the checked-in manifest. The sibling folder
-`../dirac-real` is the synchronized LeanDiracDerivation source at
-9561af4bc165b8e0a2abe390e11dc84659127c8f. From this directory run
-`python verify.py`. Initial setup on a fresh machine requires the Lean
-toolchain and access to dependencies. The verifier builds the modules, audits
-every imported LeanGauge declaration and checks the reports in [Audit.lean](Audit.lean).
-The allowed foundations are propext, Classical.choice and Quot.sound.
-The [Dirac synchronization record](../dirac-real/docs/LEANPOOL_SYNC.md)
-describes the separate upstream verification and licenses.
+Install elan, Python 3 and Git. From a fresh clone run
+
+    lake exe cache get
+    python verify.py
+
+The toolchain is Lean 4.35.0-rc2. The first command downloads Mathlib's
+compiled cache. The verifier runs five numerical stress tests, builds the
+modules, audits the compiled declarations and checks [Audit.lean](Audit.lean).
+Allowed foundations are propext, Classical.choice and Quot.sound.
+The environment checker adapts the MIT-licensed Dirac checker.
+See [third-party attribution](NOTICE.md).
 
 * [LeanPool Dirac project at the accepted merge](https://github.com/LeanPool/lean-pool/tree/02593074f6a109133cbb527ced2c82579cc7e0b6/LeanPool/LatticeDiracDerivation)
 * [Original quaternion classification and sources](https://github.com/gpartin/LeanDiracDerivation/pull/83)
@@ -155,4 +182,4 @@ describes the separate upstream verification and licenses.
 * [Gauge fields on a lattice, Methods of Contemporary Gauge Theory](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/315AC3335567F35AD0B821034B6756FC/stamped-9781009402057c6_99-122.pdf/gauge_fields_on_a_lattice.pdf)
 * [Mathlib quaternion algebra](https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/Algebra/Quaternion.lean)
 
-This local research extension was developed with AI assistance under Greg Partin's direction.
+This research extension was developed with AI assistance under Greg Partin's direction.

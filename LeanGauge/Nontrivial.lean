@@ -72,6 +72,7 @@ theorem disk_ne (z : ℂ) : disk z ≠ 0 := by
   change 1 - Complex.normSq z = 0 at i
   simp [Complex.normSq_apply, e, j] at i
 
+/-- Lift the complex disk parameter into unit frames. -/
 def filling (z : ℂ) : Total :=
   ⟨‖disk z‖⁻¹ • disk z, by
     rw [UnitQ, Quaternion.normSq_eq_norm_mul_self, norm_smul, Real.norm_eq_abs,

@@ -5,6 +5,7 @@ Authors: G. D. Partin
 module
 
 public import LeanGauge.Coupling
+public import LeanDirac.SubstrateActionVariation
 
 /-! # Exact phase defect on the full directed C19 lattice -/
 
@@ -19,6 +20,7 @@ variable {S : Type}
 def cutState (b : S → Bool) : State S :=
   ⟨fun x => (sample (-1)).psi (b x), fun x => (sample (-1)).chi (b x)⟩
 
+/-- Cost of one directed sign crossing. -/
 def cutCost (b : S → Bool) (e : Bond S) : ℝ :=
   if b e.source = b e.target then 0 else 2 * e.weight
 
@@ -67,6 +69,14 @@ def linkedPotential (r : ℝ) (s : State S) (G : C19Lattice S) (L : S → S → 
 theorem linked_reduction (r : ℝ) (s : State S) (G : C19Lattice S) :
     linkedPotential r s G (fun _ _ => 1) = substrateC19Potential r s G := by
   simp only [linkedPotential, trivial_link, substrateC19Potential, substratePotential]
+
+/-- With identity links the existing substrate first variation applies in every direction. -/
+theorem identity_variation (r : ℝ) (s v : State S) (G : C19Lattice S) :
+    AnalyticHasDerivAt
+      (fun t => linkedPotential r (stateLine s v t) G (fun _ _ => 1))
+      (substratePotentialFirstVariation r s v (c19Bond G)) 0 := by
+  simp only [linked_reduction, substrateC19Potential]
+  exact substrate_potential_hasDerivAt r s v (c19Bond G)
 
 theorem local_symmetry (r : ℝ) (s : State S) (G : C19Lattice S) (L : S → S → ℂ)
     (g : S → ℂ) (hg : ∀ x, Complex.normSq (g x) = 1) :

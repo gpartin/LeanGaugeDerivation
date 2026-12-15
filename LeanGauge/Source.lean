@@ -20,6 +20,7 @@ open Complex
 The perturbation t changes the existing phase by exp(−i k t). -/
 def energy (u w : ℂ) (k t : ℝ) := normSq (parallelPhase k t * w - u)
 
+/-- Variation of the transported scalar energy. -/
 def response (u w : ℂ) (k : ℝ) := 2*k*(w.re*u.im - w.im*u.re)
 
 theorem expanded (u w : ℂ) (k t : ℝ) :
@@ -49,6 +50,7 @@ their responses must be added with the corresponding orientation signs. -/
 def varyBond (r : ℝ) (s : State S) (e : Bond S) (L : S → S → ℂ) (k t : ℝ) :=
   linkedBond r s e (fun x y => parallelPhase k t * L x y)
 
+/-- Directed matter contribution to a link variation. -/
 def bondCurrent (r : ℝ) (s : State S) (e : Bond S) (L : S → S → ℂ) (k : ℝ) :=
   e.weight / (2*r^2) * ∑ i : Fin 3,
     response (area s i e.source) (L e.source e.target * area s i e.target) k
@@ -68,6 +70,22 @@ theorem sourced_equation (h : ℝ) (a : Potential) (j : Axis) (x : Site4)
     HasDerivAt (fun t => localAction h a j x 0 t - varyBond r s e L k t) 0 0 ↔
       ∑ i, divergenceTerm h a j x i = bondCurrent r s e L k := by
   have d := (variation h a j x 0).sub (bond_response r s e L k)
+  rw [sub_zero] at d
+  constructor
+  · intro he
+    exact sub_eq_zero.mp (d.unique he)
+  · intro he
+    rw [he, sub_self] at d
+    exact d
+
+/-- A shared link contributes every affected directed bond, with signed rates. -/
+theorem shared_source {E : Type} [Fintype E] (h : ℝ) (a : Potential) (j : Axis) (x : Site4)
+    (r : ℝ) (s : State S) (edges : E → Bond S) (L : S → S → ℂ) (k : E → ℝ) :
+    HasDerivAt (fun t => localAction h a j x 0 t -
+      ∑ e, varyBond r s (edges e) L (k e) t) 0 0 ↔
+      ∑ i, divergenceTerm h a j x i = ∑ e, bondCurrent r s (edges e) L (k e) := by
+  have d := (variation h a j x 0).sub (HasDerivAt.fun_sum (u := Finset.univ)
+    (fun e _ => bond_response r s (edges e) L (k e)))
   rw [sub_zero] at d
   constructor
   · intro he

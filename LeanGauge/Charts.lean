@@ -18,7 +18,9 @@ open Quaternion
 
 /-- Imaginary unit sphere, given by the quaternion square equation. -/
 abbrev Base := {j : Q // j*j = -1}
+/-- Unit frames in the quaternion algebra. -/
 abbrev Total := {q : Q // UnitQ q}
+/-- Unit phases in the reference plane. -/
 abbrev Fiber := {z : Q // Phase z}
 
 theorem base_iff (j : Q) : j*j = -1 ↔ (coords j).OnSphere := by
@@ -27,6 +29,7 @@ theorem base_iff (j : Q) : j*j = -1 ↔ (coords j).OnSphere := by
     apply CubeQuat.ext <;> simp [coords, CubeQuat.scalar]
   rw [← m, coords.injective.eq_iff]
 
+/-- Orientation represented by a unit frame. -/
 def project (q : Total) : Base :=
   ⟨hopf q, (base_iff _).mpr ((coords _).complex_iff.mp (hopf_complex q.property))⟩
 
@@ -50,6 +53,7 @@ theorem raw_law (r : Q) (j : Base) : raw r j * north = j.val * raw r j := by
     ← mul_assoc j.val, j.property]
   simp [add_comm]
 
+/-- Alternative reference axis for the second patch. -/
 def seedA : Q := coords.symm CubeQuat.axisA
 
 theorem cover (j : Base) : raw 1 j ≠ 0 ∨ raw seedA j ≠ 0 := by
@@ -74,6 +78,7 @@ theorem cover (j : Base) : raw 1 j ≠ 0 ∨ raw seedA j ≠ 0 := by
     norm_num at hi
   · exact Or.inl h
 
+/-- Orientations where the chosen seed gives a nonzero lift. -/
 abbrev domain (r : Q) := {j : Base // raw r j ≠ 0}
 
 theorem raw_continuous (r : Q) : Continuous (raw r) :=
@@ -82,6 +87,7 @@ theorem raw_continuous (r : Q) : Continuous (raw r) :=
 theorem domain_open (r : Q) : IsOpen {j : Base | raw r j ≠ 0} :=
   isOpen_ne_fun (raw_continuous r) continuous_const
 
+/-- Normalized lift for this seed. -/
 def liftQ (r : Q) (j : domain r) : Q :=
   ‖raw r j.val‖⁻¹ • raw r j.val
 
@@ -99,10 +105,13 @@ theorem lift_projects (r : Q) (j : domain r) : hopf (liftQ r j) = j.val.val := b
     rw [liftQ, smul_mul_assoc, mul_smul_comm, raw_law]
   rw [hopf, h, mul_assoc, mul_inv_cancel₀ (lift_unit r j).ne, mul_one]
 
+/-- Unit frames above the selected patch. -/
 abbrev Patch (r : Q) := {q : Total // raw r (project q) ≠ 0}
 
+/-- Orientation of a frame in the patch. -/
 def baseOf (r : Q) (q : Patch r) : domain r := ⟨project q.val, q.property⟩
 
+/-- Extract the orientation and residual phase. -/
 def unpack (r : Q) (q : Patch r) : domain r × Fiber :=
   let j := baseOf r q
   (j, ⟨(liftQ r j)⁻¹ * q.val.val,
@@ -116,6 +125,7 @@ theorem assemble_base (r : Q) (j : domain r) (z : Fiber) :
     exact z.property)
   exact e.symm.trans (lift_projects r j)
 
+/-- Reconstruct a frame from its orientation and phase. -/
 def assemble (r : Q) (v : domain r × Fiber) : Patch r :=
   ⟨⟨liftQ r v.1 * v.2.val, (lift_unit r v.1).mul v.2.property.1⟩, by
     have e : project ⟨liftQ r v.1 * v.2.val, (lift_unit r v.1).mul v.2.property.1⟩ =

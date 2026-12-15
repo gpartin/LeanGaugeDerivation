@@ -14,6 +14,7 @@ namespace LeanGauge
 open LeanDirac
 noncomputable section
 
+/-- Real quaternions in the cube basis. -/
 abbrev Q := Quaternion ℝ
 
 /-- Identify the audited cube coordinates with the Mathlib division algebra. -/
@@ -33,6 +34,7 @@ theorem coords_mul (p q : Q) : coords (p*q) = (coords p).prod (coords q) := by
 theorem length_coords (q : Q) : (coords q).lengthSq = Quaternion.normSq q :=
   (Quaternion.normSq_def' q).symm
 
+/-- Action on the eight real cube entries. -/
 def rep (q : Q) := (coords q).act
 
 theorem rep_mul (p q : Q) : rep (p*q) = rep p * rep q := by
@@ -45,10 +47,12 @@ theorem rep_one : rep 1 = 1 := by
 
 theorem rep_inj : Function.Injective rep := cubeAct_injective.comp coords.injective
 
+/-- Reference imaginary unit K. -/
 def north : Q := coords.symm CubeQuat.axisK
 
 theorem rep_north : rep north = realCubeK := CubeQuat.axisK_act
 
+/-- Predicate for unit quaternion norm. -/
 def UnitQ (q : Q) := Quaternion.normSq q = 1
 
 theorem UnitQ.ne {q : Q} (h : UnitQ q) : q ≠ 0 :=
@@ -62,6 +66,7 @@ theorem UnitQ.mul {p q : Q} (h : UnitQ p) (k : UnitQ q) : UnitQ (p*q) := by
   unfold UnitQ at *
   rw [map_mul, h, k, one_mul]
 
+/-- Conjugate the reference unit by a frame. -/
 def hopf (q : Q) := q * north * q⁻¹
 
 theorem hopf_complex {q : Q} (h : UnitQ q) : CubeComplex (rep (hopf q)) := by

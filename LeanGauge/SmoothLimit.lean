@@ -19,13 +19,20 @@ open Filter Set
 /-- On each coordinate plane, s moves backward along the outer derivative,
 t forward along the inner one. Allow the two directions to coincide. -/
 structure Slice where
+  /-- Potential on a two-parameter slice. -/
   f : ℝ → ℝ → ℝ
+  /-- First partial derivative in the first coordinate. -/
   ds : ℝ → ℝ → ℝ
+  /-- Derivative of the first partial in the second coordinate. -/
   dst : ℝ → ℝ → ℝ
+  /-- Differentiability in the first variable. -/
   first : ∀ s t, HasDerivAt (fun u => f u t) (ds s t) s
+  /-- Differentiability of the partial in the second variable. -/
   second : ∀ s t, HasDerivAt (ds s) (dst s t) t
+  /-- Continuity of the mixed partial at the base point. -/
   regular : ContinuousAt (fun p : ℝ × ℝ => dst p.1 p.2) (0,0)
 
+/-- Mixed backward-forward difference quotient on a slice. -/
 def rect (p : Slice) (h : ℝ) :=
   ((p.f 0 h - p.f 0 0)/h - (p.f (-h) h - p.f (-h) 0)/h)/h
 
@@ -57,9 +64,13 @@ theorem rect_limit (p : Slice) (h : ℕ → ℝ) (hp : ∀ n, 0 < h n)
 
 /-- Four sample identities, with no assumption on the convergence of derivatives. -/
 structure Samples (p : Slice) (a : Site4 → ℝ) (x : Site4) (h : ℝ) (i k : Axis) : Prop where
+  /-- Sample at the base point. -/
   origin : a x = p.f 0 0
+  /-- Sample after one positive step. -/
   forward : a (x + step k) = p.f 0 h
+  /-- Sample after one negative step. -/
   backward : a (x - step i) = p.f (-h) 0
+  /-- Sample at the opposite corner. -/
   diagonal : a (x - step i + step k) = p.f (-h) h
 
 theorem sampled_term (h : ℝ) (a : Potential) (x : Site4) (i j : Axis) (p q : Slice)

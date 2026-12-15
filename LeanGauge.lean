@@ -7,3 +7,4 @@ public import LeanGauge.Connection
 public import LeanGauge.SmoothLimit
 public import LeanGauge.Source
 public import LeanGauge.Continuity
+public import LeanGauge.NativeOverlap

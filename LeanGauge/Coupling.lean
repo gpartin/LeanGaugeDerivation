@@ -20,6 +20,7 @@ variable {S : Type}
 /-- A complex link maps the target value into the source frame. -/
 def shift (g : S → ℂ) (L : S → S → ℂ) (x y : S) := g x * L x y / g y
 
+/-- Transported difference of scalar values. -/
 def delta (L : S → S → ℂ) (f : S → ℂ) (x y : S) := L x y * f y - f x
 
 theorem covariant (g : S → ℂ) (hg : ∀ x, g x ≠ 0) (L : S → S → ℂ)
@@ -28,9 +29,11 @@ theorem covariant (g : S → ℂ) (hg : ∀ x, g x ≠ 0) (L : S → S → ℂ)
   unfold delta shift
   field_simp [hg y]
 
+/-- Multiply the matter field by a sitewise phase. -/
 def twist (s : State S) (g : S → ℂ) : State S :=
   ⟨fun x i => g x * s.psi x i, s.chi⟩
 
+/-- One component of the native exterior product. -/
 def area (s : State S) (i : Fin 3) (x : S) := wedge (s.chi x) (s.psi x) i
 
 theorem twist_area (s : State S) (g : S → ℂ) (i : Fin 3) :

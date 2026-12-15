@@ -13,6 +13,7 @@ namespace LeanGauge
 open LeanDirac
 noncomputable section
 
+/-- Backward difference quotient on the spacetime grid. -/
 def backward (h : ℝ) (i : Axis) (f : Site4 → ℝ) (x : Site4) := (f x - f (x - step i))/h
 
 theorem back_comm (h : ℝ) (i j : Axis) (f : Site4 → ℝ) (x : Site4) :
@@ -21,6 +22,7 @@ theorem back_comm (h : ℝ) (i j : Axis) (f : Site4 → ℝ) (x : Site4) :
   rw [show x - step i - step j = x - step j - step i by abel]
   ring
 
+/-- Field component with both metric signs applied. -/
 def raised (h : ℝ) (a : Potential) (i j : Axis) (x : Site4) :=
   eta i * eta j * field h a i j x
 

@@ -14,14 +14,20 @@ open LeanDirac
 noncomputable section
 
 open Filter
+/-- One temporal and three spatial directions. -/
 abbrev Axis := Fin 4
+/-- Integer spacetime lattice. -/
 abbrev Site4 := Axis → ℤ
+/-- Real link potential indexed by direction and starting site. -/
 abbrev Potential := Axis → Site4 → ℝ
 
+/-- Positive unit step along a coordinate axis. -/
 def step (i : Axis) : Site4 := fun j => if j = i then 1 else 0
 
+/-- Forward difference quotient. -/
 def D (h : ℝ) (i : Axis) (f : Site4 → ℝ) (x : Site4) := (f (x + step i) - f x) / h
 
+/-- Antisymmetric lattice derivative of a real potential. -/
 def field (h : ℝ) (a : Potential) (i j : Axis) (x : Site4) :=
   D h i (a j) x - D h j (a i) x
 
@@ -57,6 +63,7 @@ def localAction (h : ℝ) (a : Potential) (j : Axis) (x : Site4) (source t : ℝ
     -eta i * eta j / 2 * ((field h a i j x - t/h)^2 +
       (field h a i j (x-step i) + t/h)^2)) - source*t
 
+/-- Contribution from direction i to the discrete field divergence. -/
 def divergenceTerm (h : ℝ) (a : Potential) (j : Axis) (x : Site4) (i : Axis) :=
   eta i * eta j * ((field h a i j x - field h a i j (x-step i))/h)
 

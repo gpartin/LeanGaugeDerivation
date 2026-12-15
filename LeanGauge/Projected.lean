@@ -19,8 +19,11 @@ open scoped ComplexConjugate
 
 /-- Project a relative quaternion onto the plane spanned by 1 and K. -/
 def readK (q : Q) : ℂ := ⟨q.re, q.imJ⟩
+/-- Complex part of the relative frame. -/
 def overlap (p q : Q) := readK (star p * q)
+/-- Normalize away from zero, with value zero at the origin. -/
 def phaseOf (z : ℂ) := z / (‖z‖ : ℂ)
+/-- Normalized overlap for transport from the second frame to the first. -/
 def projected (p q : Q) := phaseOf (overlap p q)
 
 theorem unit_projected {p q : Q} (h : overlap p q ≠ 0) : ‖projected p q‖ = 1 := by
@@ -57,7 +60,9 @@ theorem exceptional_pair : overlap 1 (⟨0,1,0,0⟩ : Q) = 0 := by
   simp [overlap, readK]
   rfl
 
+/-- First intermediate frame of the nonflat square. -/
 def pFrame : Q := ⟨3/5,4/5,0,0⟩
+/-- Second intermediate frame of the nonflat square. -/
 def qFrame : Q := ⟨3/5,0,0,4/5⟩
 
 theorem example_units : UnitQ pFrame ∧ UnitQ qFrame := by
