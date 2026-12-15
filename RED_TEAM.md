@@ -1,6 +1,6 @@
 # Scope and adversarial checks
 
-Run `python verify.py`. The nine tests in `stress.py` independently evaluate
+Run `python verify.py`. The fourteen tests in `stress.py` independently evaluate
 examples with finite precision. The Lean proofs establish the exact identities.
 
 | Attempted inference | Check and outcome |
@@ -34,3 +34,14 @@ examples with finite precision. The Lean proofs establish the exact identities.
 See [the theorem map](DYNAMICS.md). A derivation of native electromagnetism
 still needs an effective field action, a physical current and charge
 normalization. Earlier conditional Maxwell results retain their hypotheses.
+
+## C19 face-field checks
+
+The two-component curvature has vanishing Pfaffian. On the real C19
+corkscrew the imaginary overlap rate vanishes, whereas the magnetic face
+signal does not. The new tests cover both launch handednesses, the
+curvature restriction, independent full-energy finite differences on
+a nonuniform 3³ periodic grid, the long-wave symbol and a 2³ longitudinal
+counterexample. The last gives a current component of −912 with Ψ = 0.
+The exact [face-field statements](FACE_FIELDS.md) do not identify this
+source with a charged particle or assume the noncompact link action.

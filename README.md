@@ -10,9 +10,12 @@ allowed to change. The raw overlap produces an infinitesimal phase term
 on smooth unit-frame paths. Even all projected square phases together
 cannot reconstruct the native potential. [Read the derivation](DYNAMICS.md).
 
-The Maxwell calculation starts from an additional real link potential and
-field action. Deriving those dynamics or a charge value from the two native
-fields remains open. See the [adversarial checks](RED_TEAM.md).
+[C19 face fields and the gauge question](FACE_FIELDS.md) gives a separate
+calculation starting at the native action. It recovers the transverse
+vacuum action density and derives exact finite-grid equations with a
+conserved effective source. That source can survive at zero matter.
+The earlier noncompact link calculation in section 6 assumes an added
+field action. Identifying a physical electric current and charge remains open. See the [adversarial checks](RED_TEAM.md).
 
 ## How this builds on LeanDiracDerivation
 
@@ -180,7 +183,7 @@ Install elan, Python 3 and Git. From a fresh clone run
     python verify.py
 
 The toolchain is Lean 4.35.0-rc2. The first command downloads Mathlib's
-compiled cache. The verifier runs nine numerical stress tests, builds the
+compiled cache. The verifier runs fourteen numerical stress tests, builds the
 modules, audits the compiled declarations and checks [Audit.lean](Audit.lean).
 Allowed foundations are propext, Classical.choice and Quot.sound.
 The environment checker adapts the MIT-licensed Dirac checker.

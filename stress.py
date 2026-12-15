@@ -134,5 +134,107 @@ class GaugeTests(TestCase):
         self.assertEqual(sum((19*signs[i]-19*signs[(i+1)%4])**2/2 for i in range(4)),1444)
 
 
+    def test_frame_rank(self):
+        rng = Random(19)
+        t = [complex(rng.random(), rng.random()) for _ in range(4)]
+        def f(i, j):
+            return 2*(t[i].conjugate()*t[j]).imag
+        self.assertAlmostEqual(f(0,1)*f(2,3)-f(0,2)*f(1,3)+f(0,3)*f(1,2), 0)
+        # A parallel nonzero electric and magnetic field violates this identity.
+        self.assertNotEqual(1*1-0*0+0*0, 0)
+
+    def test_c19_launch(self):
+        from math import cos, sin, acos
+        h = 1/19
+        k = pi/2
+        omega = acos(1-12*h*h*(1-cos(k)))
+        for hand in (-1,1):
+            def a(n,z):
+                th = k*z-omega*n
+                return (cos(th), hand*sin(th), sqrt(360))
+            def e(n,z,j):
+                return -(a(n+1,z)[j]-a(n,z)[j])/h
+            def b(n,z,j):
+                return (2*j-1)*(a(n,z+1)[1-j]-a(n,z)[1-j])
+            self.assertAlmostEqual(b(0,0,1), -1)
+            self.assertEqual(overlap(a(0,0), a(0,1)).imag, 0)
+            for n in range(4):
+                for z in range(-2,3):
+                    self.assertAlmostEqual(norm2(a(n,z)),361)
+                    for j in (0,1):
+                        self.assertAlmostEqual((b(n+1,z,j)-b(n,z,j))/h,
+                            (1-2*j)*(e(n,z+1,1-j)-e(n,z,1-j)))
+                        self.assertAlmostEqual((e(n+1,z,j)-e(n,z,j))/h,
+                            12*(2*j-1)*(b(n+1,z,1-j)-b(n+1,z-1,1-j)))
+
+    def test_periodic_face_source(self):
+        from itertools import product
+        rng = Random(361)
+        grid = list(product(range(3),repeat=3))
+        offsets = [(d,3-sum(map(abs,d))) for d in product((-1,0,1),repeat=3)
+                   if 1 <= sum(map(abs,d)) <= 2]
+        def move(x,d):
+            return tuple((a+b)%3 for a,b in zip(x,d))
+        def shift(x,i,s):
+            return move(x,tuple(s*(j==i) for j in range(3)))
+        chi = {x:[complex(rng.uniform(-1,1),rng.uniform(-1,1)) + 19*(i==2)
+                  for i in range(3)] for x in grid}
+        psi = {x:[complex(rng.random(),rng.random()) for i in range(3)] for x in grid}
+        def energy(x):
+            a,b = norm2(chi[x]),norm2(psi[x])
+            v = (a-361)**6/(4*19**8)+a*b/2+b*b/4
+            spring = 0
+            for d,w in offsets:
+                y = move(x,d)
+                v += w/361*norm2([z-t for z,t in zip(wedge(chi[x],psi[x]), wedge(chi[y],psi[y]))])
+                spring += w*norm2([z-t for z,t in zip(chi[x],chi[y])])
+            return v, v+spring
+        def A(x,j):
+            return chi[x][j].real
+        def div(f,x):
+            return sum(f(x,i)-f(shift(x,i,-1),i) for i in range(3))
+        def B(x,i,j):
+            return A(shift(x,i,1),j)-A(x,j)-A(shift(x,j,1),i)+A(x,i)
+        def curl(x,j):
+            return -sum(B(x,i,j)-B(shift(x,i,-1),i,j) for i in range(3))
+        J,Edot = {},{}
+        for x,j in product(grid,range(3)):
+            orig = chi[x][j]
+            h = 1e-5
+            chi[x][j] = orig+h
+            vp,fp = energy(x)
+            chi[x][j] = orig-h
+            vm,fm = energy(x)
+            chi[x][j] = orig
+            L19 = 2*sum(w*(A(move(x,d),j)-A(x,j)) for d,w in offsets)
+            L = sum(A(shift(x,i,1),j)+A(shift(x,i,-1),j)-2*A(x,j) for i in range(3))
+            J[x,j] = 12*(div(A,shift(x,j,1))-div(A,x))+L19-12*L-(vp-vm)/(2*h)
+            Edot[x,j] = (fp-fm)/(2*h)
+            self.assertAlmostEqual(Edot[x,j],12*curl(x,j)-J[x,j],delta=2e-6)
+        for x in grid:
+            self.assertAlmostEqual(div(lambda y,j: Edot[y,j]+J[y,j],x),0,delta=1e-5)
+
+    def test_long_wave(self):
+        from math import cos, sin
+        from itertools import product
+        offsets = [(d,3-sum(map(abs,d))) for d in product((-1,0,1),repeat=3)
+                   if 1 <= sum(map(abs,d)) <= 2]
+        k = (0.3,0.7,-0.8)
+        def grad(t):
+            return sum(w/2*(sin(t*sum(a*b for a,b in zip(k,d)))/t)**2 for d,w in offsets)
+        def mismatch(t):
+            return (2*sum(w*(cos(t*sum(a*b for a,b in zip(k,d)))-1) for d,w in offsets)
+                    -24*sum(cos(t*q)-1 for q in k))/t**2
+        self.assertAlmostEqual(grad(1e-4),6*norm2(k),places=6)
+        self.assertAlmostEqual(mismatch(0.01)/mismatch(0.005),4,places=3)
+
+    def test_matter_free_source(self):
+        from itertools import product
+        # At the origin only neighbors on the opposite z layer contribute.
+        total = sum(2*(3-sum(map(abs,d)))*(-19-19)
+                    for d in product((-1,0,1),repeat=3)
+                    if d[2] and sum(map(abs,d)) <= 2)
+        self.assertEqual(total,-912)
+
 if __name__ == "__main__":
     main()

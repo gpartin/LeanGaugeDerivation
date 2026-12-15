@@ -11,3 +11,5 @@ public import LeanGauge.NativeOverlap
 public import LeanGauge.Split
 public import LeanGauge.NativeConnection
 public import LeanGauge.SquareEnergy
+public import LeanGauge.Longitudinal
+public import LeanGauge.BondLimit
