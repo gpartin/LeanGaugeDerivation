@@ -1,0 +1,158 @@
+# The Dirac cube, local frames and the gauge-field question
+
+**Result.** The sphere of compatible imaginary units has a nontrivial Hopf bundle.
+Ordinary changes of frame around a closed lattice path cancel exactly. A projected
+comparison can give a measurable mathematical phase around a loop, but the rule
+for that comparison is extra input. An exact test on the existing C19 potential
+detects site-dependent signs of Ψ when χ is held fixed.
+
+These are three different statements. The first concerns continuous choices over
+the whole orientation sphere. The second concerns products on a graph. The third
+concerns a specific transformation of the original fields. They are compatible.
+
+## 1. Hopf bundle of the actual Dirac coordinates
+
+[Hopf](LeanGauge/Hopf.lean) identifies Mathlib's real quaternions with the
+four Dirac coordinates in order (Id, A, K, AK). In particular K is the second
+imaginary axis. `coords_mul`, `length_coords` and `rep_mul` prove compatibility
+with the existing product, norm and cube action. For a unit quaternion q, put
+
+    π(q) = q K q⁻¹.
+
+`hopf_image` reaches every complex structure that commutes with all four free
+generators. By `hopf_fiber`, π(p) = π(q) precisely when p⁻¹q is a unit in
+the plane of 1 and K. Its coordinates are (a,0,c,0) with a² + c² = 1.
+The total space has four real coordinates of unit length. The base has three
+imaginary coordinates of unit length by `base_iff` and the Dirac square law.
+
+[Charts](LeanGauge/Charts.lean) proves continuity and supplies two open patches.
+At J use the nonzero vector r − JrK, normalized, with r = 1 or r = A.
+The two patches cover the sphere. The map `chart` is a Lean homeomorphism
+on each patch to the base patch times the phase circle. Its first component
+is projection by definition.
+
+[Nontrivial](LeanGauge/Nontrivial.lean) proves `no_section`. A hypothetical
+continuous choice of representative would give a nonvanishing complex function
+on a filled disk whose values at opposite boundary points have opposite sign.
+A continuous logarithm on the parameter plane and the intermediate value
+theorem rule this out. This is the classical Hopf obstruction realized in this
+cube representation. A choice at finitely many sites remains possible.
+
+## 2–4. Local choices, transport and holonomy
+
+[Frames](LeanGauge/Frames.lean) lifts any site assignment of compatible J
+values. For a map from site x to site y, the exact comparison is
+
+    T(y←x) = q(y) q(x)⁻¹.
+
+It preserves weight, intertwines the two J operators and respects the free
+Hamiltonian. `classify_link` leaves a residual circle of possible link factors.
+For the exact comparison `telescopes` reduces any finite path to its endpoints,
+so `flat` gives identity for every closed walk. No smoothness, grid size or
+boundary assumption is needed.
+
+[Projected](LeanGauge/Projected.lean) tests a separate comparison rule.
+For a link bringing y into the frame at x, take the real and K components of
+star(q(x)) q(y) as a complex number z, then use z/|z|. This transforms by
+endpoint phases. The rule is unitary only for z ≠ 0. `exceptional_pair`
+exhibits a zero. `curved_square` takes the unit frames
+
+    1, (3/5,4/5,0,0), (3/5,0,0,4/5), 1.
+
+The middle overlap is (9 + 16i)/25. The other three are positive real.
+The loop phase is (9 + 16i)/√337 and Lean proves its imaginary part is
+positive. This is a concrete nonflat example under projection. Neither this
+projection nor an independent dynamical link follows from the fiber alone.
+
+## 5. What the original action permits
+
+[Obstruction](LeanGauge/Obstruction.lean) and [C19Test](LeanGauge/C19Test.lean)
+import the actual substrate definitions. Set χ = (19,0,0), Ψ = (0,±1,0) and
+compare with the all-positive state. For the C19 site geometry in LeanDirac,
+
+    ΔV = Σ over directed sign-crossing bonds e of 2 w(e).
+
+On each crossing the wedge changes by magnitude 38. Its squared magnitude
+times w/(2·19²) is 2w. The on-site and χ spring terms are unchanged.
+One crossing suffices for strict positivity. With zero velocities the kinetic
+term also vanishes. This falsifies invariance under arbitrary sitewise phases
+of Ψ alone for neutral χ and unchanged comparisons. It does not rule out a
+different symmetry, dynamical constraint, or an emergent low-energy theory.
+The original complex fields and the free spinor coordinates are distinct.
+
+[Coupling](LeanGauge/Coupling.lean) replaces the wedge difference by
+L(x,y) W(y) − W(x), where W = χ ∧ Ψ. If Ψ(x) changes by the unit g(x) and
+L changes to g(x)L(x,y)/g(y), the full modified spatial potential is invariant.
+L = 1 recovers the original potential. This is a statement about potential
+energy. Time-dependent transformations require a temporal connection.
+
+[Connection](LeanGauge/Connection.lean) checks a supplied link exp(−iqAh).
+Here q denotes charge, A a real potential component and h the displacement.
+Differentiation at h = 0 gives ∂ψ − iqAψ. A plane wave sees p − qA.
+`minimal_symbol` expands that substitution in the audited Dirac Hamiltonian.
+`temporal_covariance` checks the scalar term with V changing by −∂ₜs.
+`flux` gives exp(−iqh²Fᵢⱼ) around a square for nonzero spacing. No numerical
+charge, relation to the projected frame link, or interacting C19 spinor
+reduction is inferred.
+
+## 6. Conditional Maxwell sector
+
+[Maxwell](LeanGauge/Maxwell.lean) adds a real, noncompact potential on
+four-dimensional coordinate links with signature (+,−,−,−). It uses the
+quadratic field energy with its Lorentzian action signs. This new sector
+uses spacetime coordinate squares, distinct from the spatial C19 stencil.
+
+    D⁺ᵢf(x) = (f(x+eᵢ) − f(x))/h
+    D⁻ᵢf(x) = (f(x) − f(x−eᵢ))/h
+    Fᵢⱼ = D⁺ᵢAⱼ − D⁺ⱼAᵢ
+    Fⁱʲ = ηᵢηⱼ Fᵢⱼ
+
+The forward cyclic sum of derivatives of F is exactly zero (Bianchi).
+Vary one j-link by t. Its two incident i,j faces change by −t/h and +t/h,
+as checked in [Continuity](LeanGauge/Continuity.lean). The varying part
+of the action sums −ηᵢηⱼ/2 times the squares of both faces over i ≠ j and
+subtracts the term t Jʲ. Differentiating at zero proves
+
+    stationarity  ↔  Σᵢ D⁻ᵢ Fⁱʲ = Jʲ
+    Σⱼ D⁻ⱼ Jʲ = 0.
+
+[Source](LeanGauge/Source.lean) computes the response for one directed
+matter bond. For a source component u and already transported target w,
+the derivative of |exp(−ikt)w − u|² is
+2k(Re(w) Im(u) − Im(w) Re(u)) at t = 0. Sum over the three wedge
+components and apply the bond weight. `sourced_equation` identifies this
+response with the source in a one-variable stationarity test. A shared
+link requires summing every affected directed contribution. This example
+does not assemble a full matter action or identify the electron current.
+
+[SmoothLimit](LeanGauge/SmoothLimit.lean) proves a double mean-value
+theorem for backward-forward rectangles. With positive spacing tending
+to zero, exact samples on smooth coordinate slices, converging source
+and stationarity at each resolution, `smooth_maxwell` yields at the point
+
+    Σᵢ ηᵢηⱼ (∂ᵢ∂ᵢ Aⱼ − ∂ⱼ∂ᵢ Aᵢ) = Jʲ.
+
+The mixed derivatives agree for a common C² potential. The formal input
+records the needed slices and four sample equalities per rectangle.
+This is a consistency and limit-passage theorem. It supplies no existence,
+stability or convergence guarantee for arbitrary sequences of lattice solutions.
+
+## Reproduction and sources
+
+Use Lean 4.35.0-rc2 with the checked-in manifest. The sibling folder
+`../dirac-real` is the synchronized LeanDiracDerivation source at
+9561af4bc165b8e0a2abe390e11dc84659127c8f. From this directory run
+`python verify.py`. Initial setup on a fresh machine requires the Lean
+toolchain and access to dependencies. The verifier builds the modules, audits
+every imported LeanGauge declaration and checks the reports in [Audit.lean](Audit.lean).
+The allowed foundations are propext, Classical.choice and Quot.sound.
+The [Dirac synchronization record](../dirac-real/docs/LEANPOOL_SYNC.md)
+describes the separate upstream verification and licenses.
+
+* [LeanPool Dirac project at the accepted merge](https://github.com/LeanPool/lean-pool/tree/02593074f6a109133cbb527ced2c82579cc7e0b6/LeanPool/LatticeDiracDerivation)
+* [Original quaternion classification and sources](https://github.com/gpartin/LeanDiracDerivation/pull/83)
+* [Quaternion Hopf construction and local trivializations](https://web.stanford.edu/~bvchurch/assets/files/talks/Quaternions.pdf#page=12)
+* [Gauge fields on a lattice, Methods of Contemporary Gauge Theory](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/315AC3335567F35AD0B821034B6756FC/stamped-9781009402057c6_99-122.pdf/gauge_fields_on_a_lattice.pdf)
+* [Mathlib quaternion algebra](https://github.com/leanprover-community/mathlib4/blob/065356127b1dc0016f66b7283ce0ce2c4055aa55/Mathlib/Algebra/Quaternion.lean)
+
+This local research extension was developed with AI assistance under Greg Partin's direction.
