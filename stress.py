@@ -328,5 +328,23 @@ class GaugeTests(TestCase):
         self.assertEqual(overlap([1],[1]).imag,0)
         self.assertEqual(overlap([-1j],[1]).imag,1)
 
+    def test_conjugate_sources(self):
+        chi = [[18+2j, 1j, -2], [1+3j, 17-2j, 1]]
+        psi = [[1+2j, 0.3j, 2], [1j, -1, 0.3-0.4j]]
+        def sources(sign):
+            def reflect(row):
+                return [complex(z.real, sign*z.imag) for z in row]
+            a,b = map(reflect, chi)
+            u,v = map(reflect, psi)
+            x,y = wedge(a,u),wedge(b,v)
+            def bond(t):
+                z = wedge([a[0]+t, *a[1:]],u)
+                return norm2([c-d for c,d in zip(z,y)])/361
+            return (overlap(u,v).imag, -overlap(x,y).imag/361,
+                    (bond(1e-5)-bond(-1e-5))/2e-5)
+        q,j,d = sources(1)
+        self.assertTrue(all(abs(x)>1e-4 for x in (q,j,d)))
+        self.assertEqual(sources(-1),(-q,-j,d))
+
 if __name__ == "__main__":
     main()

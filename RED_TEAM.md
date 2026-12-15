@@ -1,6 +1,6 @@
 # Scope and adversarial checks
 
-Run `python verify.py`. The seventeen tests in `stress.py` independently evaluate
+Run `python verify.py`. The eighteen tests in `stress.py` independently evaluate
 examples with finite precision. The Lean proofs establish the exact identities.
 
 | Attempted inference | Check and outcome |
@@ -59,3 +59,15 @@ source with a charged particle or assume the noncompact link action.
   the sign of the face response and the quarter-turn time-link charge.
 * See [the formal comparison](NOETHER.md) for the periodic total-charge
   obstruction, the neutral counterexample and the conjugation test.
+
+## Final release review
+
+The conjugation regression uses complex two-site data with nonzero charge,
+flux and bond response. Reversing all imaginary parts reverses charge and
+flux while preserving the real bond response. The exact comparison in
+`MatterParity.lean` includes the full native potential.
+
+The finite-grid obstruction assumes periodic or otherwise closed additive
+grids. A boundary can carry net electric flux. The pointwise conjugation
+test separately requires both a state and its conjugate in the tested family.
+The results leave open restricted preparations and other field observables.

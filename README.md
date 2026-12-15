@@ -23,6 +23,19 @@ states. Their opposite behavior under complex conjugation excludes a
 universal nonzero proportionality. The uniform neutral example also
 rules out matching all currents by restricting only the total charge.
 
+## What the release establishes
+
+The native matter phase symmetry gives a conserved current. Reading the
+real χ components as face amplitudes gives a second conserved source.
+At a fixed nonzero scale they cannot agree on all native states.
+Conjugation reverses the first and preserves the second. On a closed
+periodic grid a nonzero total matter charge is a separate obstruction.
+The results leave the physical identification of electric charge open.
+
+The original C19 light-wave calculation uses a transverse vacuum launch.
+The [comparison](FACE_FIELDS.md) records the exact LeanPool revision,
+the different preparations and the role of each added assumption.
+
 ## How this builds on LeanDiracDerivation
 
 Lake fetches the [pinned source](https://github.com/gpartin/LeanDiracDerivation/tree/b8e8807cbb5661446389094e208c5684befb2c74).
@@ -189,7 +202,7 @@ Install elan, Python 3 and Git. From a fresh clone run
     python verify.py
 
 The toolchain is Lean 4.35.0-rc2. The first command downloads Mathlib's
-compiled cache. The verifier runs seventeen numerical stress tests, builds the
+compiled cache. The verifier runs eighteen numerical stress tests, builds the
 modules, audits the compiled declarations and checks [Audit.lean](Audit.lean).
 Allowed foundations are propext, Classical.choice and Quot.sound.
 The environment checker adapts the MIT-licensed Dirac checker.
