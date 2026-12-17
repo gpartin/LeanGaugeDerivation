@@ -44,7 +44,7 @@ in LeanGauge. The original theorem and namespace names are unchanged.
 
 ## How this builds on LeanDiracDerivation
 
-Lake fetches the [pinned source](https://github.com/gpartin/LeanDiracDerivation/tree/340127503e4d5563369b29c740abcf1f6bc2561c).
+Lake fetches the [pinned source](https://github.com/gpartin/LeanDiracDerivation/tree/88320fa6e5e5be5f8333c09e674867fc4c8947a1).
 The imported substrate is the sixth-power action with a χ spring. We use
 its actual definitions of the fields, wedge, bonds and C19 potential.
 `identity_variation` applies the imported `substrate_potential_hasDerivAt`
