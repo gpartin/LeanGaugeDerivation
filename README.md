@@ -36,9 +36,15 @@ The original C19 light-wave calculation uses a transverse vacuum launch.
 The [comparison](FACE_FIELDS.md) records the exact LeanPool revision,
 the different preparations and the role of each added assumption.
 
+## Shared dynamics
+
+C19Core.Step supplies the unrestricted coordinate probes, force, acceleration
+and centered step. The polarization, phase symmetry and charge proofs remain
+in LeanGauge. The original theorem and namespace names are unchanged.
+
 ## How this builds on LeanDiracDerivation
 
-Lake fetches the [pinned source](https://github.com/gpartin/LeanDiracDerivation/tree/b8e8807cbb5661446389094e208c5684befb2c74).
+Lake fetches the [pinned source](https://github.com/gpartin/LeanDiracDerivation/tree/340127503e4d5563369b29c740abcf1f6bc2561c).
 The imported substrate is the sixth-power action with a χ spring. We use
 its actual definitions of the fields, wedge, bonds and C19 potential.
 `identity_variation` applies the imported `substrate_potential_hasDerivAt`
@@ -201,7 +207,7 @@ Install elan, Python 3 and Git. From a fresh clone run
     lake exe cache get
     python verify.py
 
-The toolchain is Lean 4.35.0-rc2. The first command downloads Mathlib's
+The toolchain is Lean 4.36.0. The first command downloads Mathlib's
 compiled cache. The verifier runs eighteen numerical stress tests, builds the
 modules, audits the compiled declarations and checks [Audit.lean](Audit.lean).
 Allowed foundations are propext, Classical.choice and Quot.sound.

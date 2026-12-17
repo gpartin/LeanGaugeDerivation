@@ -55,7 +55,7 @@ theorem spring_gradient (G : C19Lattice S) (s : State S) (i : Fin 3) (x : S) :
       chiBondDifference, c19Bond, difference, A, Complex.sub_re]
     by_cases k : G.neighbor e.1 e.2 = x <;> simp [k] <;>
       (by_cases h : e.1 = x <;> simp [h])
-    all_goals ring
+    ring
   simp only [split, Finset.sum_add_distrib, Equiv.sum_comp (reverse G) term]
   have total : ∑ e, term e = ∑ n, c19Weight n * (A s i x - A s i (G.neighbor x n)) := by
     rw [Fintype.sum_prod_type]

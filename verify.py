@@ -1,5 +1,6 @@
 """Rebuild the gauge library and check every imported project declaration."""
 from pathlib import Path
+import os
 import subprocess
 import sys
 
@@ -7,6 +8,8 @@ ROOT = Path(__file__).resolve().parent
 
 
 def run(*cmd):
+    if cmd[0] == 'lake' and os.environ.get('C19_PACKAGES'):
+        cmd = ('lake', '--packages=' + os.environ['C19_PACKAGES'], *cmd[1:])
     result = subprocess.run(cmd, cwd=ROOT, capture_output=True, encoding="utf-8")
     output = result.stdout + result.stderr
     print(output.encode("ascii", "replace").decode())
