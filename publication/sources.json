@@ -1,0 +1,240 @@
+{
+  "project": "C19Gauge",
+  "repository": "LeanGaugeDerivation",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "patch": "9e48abdd4d9ae69ed9fb1270399e195ca314128565322ec69be2b3c1f15fd6d0",
+  "modules": [
+    {
+      "file": "LeanPool/C19Gauge/Amplitude.lean",
+      "source": "LeanGauge/Amplitude.lean",
+      "input": "d2c189fa93ff151f52fc9157aa395ba9e3d8059265689ba7274d354d9ba23cfc",
+      "output": "1055ea367acfbc5af7eda1ec8ce11553ecab38f6380d2e76e096d803b2d4d8da",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/AxialAction.lean",
+      "source": "LeanGauge/AxialAction.lean",
+      "input": "b76ca3e38fea286c0b9356057d60dc4ef2c1ee1a397234abb7d6f92db577d11a",
+      "output": "5fb4e80729ef7f6fcdf2dde40efa37346853f8d7e5a9d64325a0aea2bea452de",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/AxialLimit.lean",
+      "source": "LeanGauge/AxialLimit.lean",
+      "input": "04c58a3bcc8fc4cb69109805a0552bc2c88d1c0188870d61a5062accf5342cd0",
+      "output": "d97ae665e52264fec9f7569de417cffffb24c320e3835e0348fddf3fb06f2a5d",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/BondLimit.lean",
+      "source": "LeanGauge/BondLimit.lean",
+      "input": "50e2f41a6f7babda4d5ddc1fdabd307a4a73ca940a69b3d80ae339d61ad14780",
+      "output": "e40cd259a405b555dabb71e7287c87256c850a9bbc0ffd3c2e608ce675a3d332",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/C19Test.lean",
+      "source": "LeanGauge/C19Test.lean",
+      "input": "2fe7b98e96f51ccdf8cc72c5ffbd0d97ae21ba03f15320d16180859a2d6bde1c",
+      "output": "03c99d1fa5470915d690dc60015c575fa108571c21c33c43bfb3cbe9f9c172ba",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/Charts.lean",
+      "source": "LeanGauge/Charts.lean",
+      "input": "cd642f4e02c19488f28597ed44d47b2e7ac6d45295d85adaa3c9d6a8ec91a7aa",
+      "output": "ece3cc708210eb23f3020cbbf48b8e98d6c4f44df48793bc292d9cb42aec4587",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/Connection.lean",
+      "source": "LeanGauge/Connection.lean",
+      "input": "b8f52c106431e3b42117c2d5d617c5b4a57115081fb4b70fd22994f182b6f85b",
+      "output": "c9c3a35bf7a40f2f7b966370049b8f10261bb31a32f858b5996111b2b9af62ac",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/Continuity.lean",
+      "source": "LeanGauge/Continuity.lean",
+      "input": "0caa4193b503df4dd79227b6316cc9009ffabf8d632b834bd3778969f6463702",
+      "output": "723ac1d4a6375e2ad57e16259f0b1b67017bebb777e83b2b5548b532d1f68371",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/Coupling.lean",
+      "source": "LeanGauge/Coupling.lean",
+      "input": "e3754e405f70608b307713d34b045c0a90c21a2675a814a4e354f9c3bf5a8f88",
+      "output": "7724d093fde7ab8714bbcf97143ba906b036ecc73ac760ff4df009b908201edf",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/CurrentComparison.lean",
+      "source": "LeanGauge/CurrentComparison.lean",
+      "input": "962788017cf37e00ef2798eff89d75b4e410d4eb75f2ecb6ee0ab84b21260eae",
+      "output": "6ab38a79caf82448490e82343cb6d7f68d5a0ae61c949c0a74dd2059aeb850ef",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/Dynamics.lean",
+      "source": "LeanGauge/Dynamics.lean",
+      "input": "fe2104c46485e303226371ca425573d48a6082f6edc171932a70517e684ff40a",
+      "output": "e4c7e810ee82f85215c9de8165727086652f7ed69d02b18831eb1aff82ba6a8f",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/FaceForce.lean",
+      "source": "LeanGauge/FaceForce.lean",
+      "input": "c9df098185c6711977852f2e0265e770324cb5da34b8a4bc17686aada35dd8e6",
+      "output": "6902af2c18cfc43a2fcb17c303f9c7274fd3b933276c3684c4462ce29bd2bca6",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/FaceMaxwell.lean",
+      "source": "LeanGauge/FaceMaxwell.lean",
+      "input": "dae3dd0252ec400e96ec58d093e54eb4d8cd4c16fb88cc7e63a620b037ebb760",
+      "output": "da37795f62e96cc14c41f5ce91372d4b31ecc2f7c74101e6afe1dd4180f86820",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/FrameCurvature.lean",
+      "source": "LeanGauge/FrameCurvature.lean",
+      "input": "7b4ed692e5cc54ee563d61227adfba5489d7c5296567614db4469f7e54736542",
+      "output": "8a411d84fd2f2f7f4ccd59eef5b12786c675e8514e7bd2eb660ae7c47f78d80a",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/Frames.lean",
+      "source": "LeanGauge/Frames.lean",
+      "input": "635eeaefd9aac4cc86844184102dc2b1110de41d5cb05c66fc7ac5da73a1fc0e",
+      "output": "c8687c469d14cbeecf653825c1828be07db0495bfb1c52b87f7fcdde29f1cba9",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/Hopf.lean",
+      "source": "LeanGauge/Hopf.lean",
+      "input": "6dd96fc53dd10e2dce5bdfa28f3218ad2a26a7106c5f06fbcd2608a3346caacf",
+      "output": "a84cbb6b0f2d270bee24e5f2fafb217b731c4d1c547170a89c718cc04705a6df",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/Longitudinal.lean",
+      "source": "LeanGauge/Longitudinal.lean",
+      "input": "7bc8e02b1893da07c828c373d41ca18f5f840bed40fe520ec7b9dfd1dde297a8",
+      "output": "6eff5901ce969e650462d22c5bbec53544dc75efd74d8a5f88f5bf62ac4a203c",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/MatterParity.lean",
+      "source": "LeanGauge/MatterParity.lean",
+      "input": "9f4e80dc368f0667ddb75a28ad5c878b4fbf65902fd3d1442cd5f8d5d96f8612",
+      "output": "048ab8f7a9c21f533506f958d3e45d284f0c2565a453ef8f974649f2002aa9d1",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/MatterPhase.lean",
+      "source": "LeanGauge/MatterPhase.lean",
+      "input": "e28323eec5d8c5b2c1a5a241c604d9e51e9c7601f6a9513db2d12c1db8e9edcd",
+      "output": "16032836b69592faea7b7a43bb7386fc954ef11bba8c7f08459db8af3d541e47",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/MatterRouting.lean",
+      "source": "LeanGauge/MatterRouting.lean",
+      "input": "8c708d2c39188570179093234ced4232b6f448bf7b023aff091b6944e4d323ee",
+      "output": "fdd75a9d973505102c4cc4c22fc457a8ed27b7159b56301ed039db13d351d9c9",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/Maxwell.lean",
+      "source": "LeanGauge/Maxwell.lean",
+      "input": "54ccfd6b3f97e8c4151e7f3bbaf30d669c2b42dec3348c470368c8f6bf1e3438",
+      "output": "8172f6e56b56c4bc21a9bf67221334b05613dc475305e86df366a3723e25ef9b",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/NativeConnection.lean",
+      "source": "LeanGauge/NativeConnection.lean",
+      "input": "12694a6c75258db396ce12074c65b8ea4cf3eafac1b002f2f04f0bbd11acdf6e",
+      "output": "7e4f090890ef059f37931b60f23d671e2f68fc8831722521bfe74eb943ae8dfc",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/NativeOverlap.lean",
+      "source": "LeanGauge/NativeOverlap.lean",
+      "input": "630e84b14329cca7e12cfe350bc2c2a4c890ea77a6963bf6e38b669349ef261e",
+      "output": "71b6975852e65442f58f8e89c78f69a4e3e2db69b098d6c6259dd14b9276c6bc",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/Noether.lean",
+      "source": "LeanGauge/Noether.lean",
+      "input": "b3bd8cb8cf7ba8a15a97793fc252b29e1ede24e318f3148d3584be977df7793a",
+      "output": "3dd3a9595360ff111f5018cfe99e626d21a2749c769fa43b8018cde60661cc73",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/Nontrivial.lean",
+      "source": "LeanGauge/Nontrivial.lean",
+      "input": "fa00d21093611a7f3109469f46bc76536779cddfb826266e59e8d4e6593dc31c",
+      "output": "e7e9b57798d2a68ac8a1e868bd13ad614a78432af1ed6a7d6badc8251aa57049",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/Obstruction.lean",
+      "source": "LeanGauge/Obstruction.lean",
+      "input": "3d94da0ff4b9f2f31365ac24466b1a31a736e23cd200a4df626a4777623445cf",
+      "output": "69187234df096f205b48e706930bf6d8d1b531766c8604e85c3e82c2794cd99d",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/Projected.lean",
+      "source": "LeanGauge/Projected.lean",
+      "input": "fd902e62ff163b67235a36b0aa8c61323af49626db75e81a95307631244a670b",
+      "output": "89d3d54ed6166b93aadd5db60baa0cf40e51fed16b730b27f90a55eb1c3c8fc8",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/SmoothLimit.lean",
+      "source": "LeanGauge/SmoothLimit.lean",
+      "input": "124335e6e886ef81e7cc342e13a11b7c424532306218559f076c10c4aea9c33d",
+      "output": "b67f35fce696ba104cdefef2c2d8644bd05a90b4b1743c850940916e49072037",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/Source.lean",
+      "source": "LeanGauge/Source.lean",
+      "input": "9347c300acdcb6b89e14364a2c2d4e2762396bb0566f2000b4973c2d2c3e89b8",
+      "output": "f37ab21151666b4cd25a69f108de4edc6c81dd46befa98ca8a2b462c1e6aea3b",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/Split.lean",
+      "source": "LeanGauge/Split.lean",
+      "input": "d6f94cb84e143ade8f6b9ea6e25cd2a698ae48b3a6d1e8961ba6b29de9d297ed",
+      "output": "f98a968c5fe563fcd1dd9043c0996a898f9bcb24f7cada6eded256e57c5da875",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/SquareEnergy.lean",
+      "source": "LeanGauge/SquareEnergy.lean",
+      "input": "60432a4dea86ac8a68508f0772f2f2ac8daf4fc85e1d731c0a9a2a20c1c0ff6c",
+      "output": "0a5c47d41a8491a2c059b0abcf462556ffe0d5c76e50270d1f6e7568a4e8d6ae",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/StencilLimit.lean",
+      "source": "LeanGauge/StencilLimit.lean",
+      "input": "e2123c7adb11691313f3b0a1594a947a9d395bccc261a60942f2cd3dfaedcea1",
+      "output": "813eef10142b02a2060e6f3d4d778f85bebf27c0ac31b0a6556a1fad038c7726",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/C19Gauge/TimeCharge.lean",
+      "source": "LeanGauge/TimeCharge.lean",
+      "input": "acc6ad6f41bdcc0295834068a0809b938840cd4deaad47b679d4e1c66ca5e7a1",
+      "output": "de346516bc8722629641322b05c7baf57ecff737aa7440a9438b4583bb803641",
+      "role": "proof"
+    }
+  ]
+}

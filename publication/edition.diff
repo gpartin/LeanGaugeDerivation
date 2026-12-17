@@ -1,0 +1,896 @@
+--- a/LeanPool/C19Gauge/Amplitude.lean
++++ b/LeanPool/C19Gauge/Amplitude.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++2ce82fd4a2d33f4f4d908b6f029d44d41c8ab724.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7 +16 @@
+-public import LeanGauge.Dynamics
++public import LeanPool.C19Gauge.Dynamics
+@@ -77 +86 @@
+-    (advance h b s s).chi x 0 = (19 : ℂ) * (1 - (h*u : ℂ)^2) := by
++    (advance h b s s).chi x 0 = (19 : ℂ) * (1 - (h * u : ℂ)^2) := by
+@@ -84 +93 @@
+-    (hlen : Complex.normSq a + Complex.normSq b = r^2) :
++    (hlen : Complex.normSq a + Complex.normSq b = r ^ 2) :
+@@ -86 +95 @@
+-  let p : Q := ⟨a.re/r, b.re/r, a.im/r, b.im/r⟩
++  let p : Q := ⟨a.re / r, b.re / r, a.im / r, b.im / r⟩
+--- a/LeanPool/C19Gauge/AxialAction.lean
++++ b/LeanPool/C19Gauge/AxialAction.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++2ce82fd4a2d33f4f4d908b6f029d44d41c8ab724.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7 +16 @@
+-public import LeanGauge.NativeConnection
++public import LeanPool.C19Gauge.NativeConnection
+@@ -28,0 +38 @@
++/-- On - site potential on the real axial slice. -/
+@@ -31 +41 @@
+-    (x^2 + y^2 + z^2)*u^2/2 + u^4/4
++    (x^2 + y^2 + z^2) * u^2 / 2 + u^4 / 4
+@@ -40 +50 @@
+-def channel (x u X U : ℝ) := (X-x)^2 + (U*X-u*x)^2 / 361
++def channel (x u X U : ℝ) := (X - x)^2 + (U * X - u * x)^2 / 361
+@@ -47 +57 @@
+-      w/2 * (channel x u X U + channel y u Y U + (Z-z)^2) := by
++      w / 2 * (channel x u X U + channel y u Y U + (Z - z)^2) := by
+@@ -65 +75 @@
+-/-- Native non-spring force gradient, with no independent gauge variable. -/
++/-- Native non - spring force gradient, with no independent gauge variable. -/
+@@ -67,2 +77,2 @@
+-  (3*(x^2+y^2+z^2-361)^5/19^8 + u^2)*x +
+-    12*u/361 * (2*u*x - um*xm - up*xp)
++  (3 * (x^2 + y^2 + z^2 - 361)^5 / 19^8 + u^2) * x +
++    12 * u / 361 * (2 * u * x - um * xm - up * xp)
+@@ -72 +82 @@
+-      (2*(x-X) + 2*u*(u*x-U*X)/361) x := by
++      (2 * (x - X) + 2 * u * (u * x - U * X) / 361) x := by
+@@ -75 +85 @@
+-    ((((d.const_mul u).const_sub (U*X)).pow 2).div_const 361)) using 1
++    ((((d.const_mul u).const_sub (U * X)).pow 2).div_const 361)) using 1
+@@ -81 +91 @@
+-    HasDerivAt (site y z u) ((3*(x^2+y^2+z^2-361)^5/19^8+u^2)*x) x := by
++    HasDerivAt (site y z u) ((3 * (x^2 + y^2 + z^2 - 361)^5 / 19^8 + u^2) * x) x := by
+@@ -83,2 +93,2 @@
+-  convert (((((d.sub_const 361).pow 6).div_const (4*19^8)).add
+-    ((d.mul_const (u^2)).div_const 2)).add_const (u^4/4)) using 1
++  convert (((((d.sub_const 361).pow 6).div_const (4 * 19^8)).add
++    ((d.mul_const (u^2)).div_const 2)).add_const (u^4 / 4)) using 1
+@@ -95 +105 @@
+-        12*(X 1 - 2*x + X (-1))) x := by
++        12 * (X 1 - 2 * x + X (-1))) x := by
+@@ -106 +116 @@
+-  ((t-prev)^2 + (next-t)^2)/(2*h^2) - (site y z (U 0) t + incident X U (U 0) t)
++  ((t - prev)^2 + (next - t)^2) / (2 * h^2) - (site y z (U 0) t + incident X U (U 0) t)
+@@ -111,2 +121,2 @@
+-      (-(next-X 0)/h - (-(X 0-prev)/h))/h =
+-        -12*((X 1-X 0)-(X 0-X (-1))) +
++      (-(next - X 0) / h - (-(X 0 - prev) / h)) / h =
++        -12 * ((X 1 - X 0) - (X 0 - X (-1))) +
+@@ -115 +125 @@
+-  have hkin := ((((d.sub_const prev).pow 2).add ((d.const_sub next).pow 2)).div_const (2*h^2))
++  have hkin := ((((d.sub_const prev).pow 2).add ((d.const_sub next).pow 2)).div_const (2 * h^2))
+@@ -130 +140 @@
+-theorem vacuum_drive (x y z xm xp : ℝ) (fixed : x^2+y^2+z^2 = 361) :
++theorem vacuum_drive (x y z xm xp : ℝ) (fixed : x ^ 2 + y ^ 2 + z ^ 2 = 361) :
+--- a/LeanPool/C19Gauge/AxialLimit.lean
++++ b/LeanPool/C19Gauge/AxialLimit.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++2ce82fd4a2d33f4f4d908b6f029d44d41c8ab724.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7 +16 @@
+-public import LeanGauge.AxialAction
++public import LeanPool.C19Gauge.AxialAction
+@@ -9 +18 @@
+-/-! # Face fields and the vacuum gradient limit -/
++/-! # Axial differences for one scalar component -/
+@@ -20,3 +29,4 @@
+-/-- One transverse face component of the vacuum action per site.
+-The temporal and spatial samples are taken at the same mesh scale.
+-The quotient by the squared mesh extracts the leading gradient term. -/
++/-- One-component kinetic energy minus the directed C19 spring energy, divided by
++the squared mesh. The time and axial profiles are independent scalar inputs.
++The limit in `native_density_limit` assumes both are differentiable at zero and
++uses a fixed nonzero time scale. No common vacuum solution is assumed. -/
+@@ -28,2 +38,2 @@
+-    densityAt T Z δ = ((T δ - T 0)/δ)^2 / 2 -
+-      3 * (((Z δ - Z 0)/δ)^2 + ((Z (-δ) - Z 0)/δ)^2) := by
++    densityAt T Z δ = ((T δ - T 0) / δ)^2 / 2 -
++      3 * (((Z δ - Z 0) / δ)^2 + ((Z (-δ) - Z 0) / δ)^2) := by
+@@ -37 +47 @@
+-/-- Smooth long-wave limit for a time profile normalized to the spatial mesh. -/
++/-- Difference-quotient limit for two scalar profiles differentiable at zero. -/
+@@ -40 +50 @@
+-    Tendsto (densityAt T Z) (𝓝[≠] 0) (𝓝 ((dt^2 - 12*dz^2)/2)) := by
++    Tendsto (densityAt T Z) (𝓝[≠] 0) (𝓝 ((dt^2 - 12 * dz^2) / 2)) := by
+@@ -42 +52 @@
+-      Tendsto (fun t => (f t - f 0)/t) (𝓝[≠] 0) (𝓝 d) := by
++      Tendsto (fun t => (f t - f 0) / t) (𝓝[≠] 0) (𝓝 d) := by
+@@ -51 +61 @@
+-      show (dt^2 - 12*dz^2)/2 = dt^2/2 - 3*(dz^2 + (-dz)^2) by ring]
++      show (dt^2 - 12 * dz^2) / 2 = dt^2 / 2 - 3 * (dz^2 + (-dz)^2) by ring]
+@@ -57 +67 @@
+-    Tendsto (densityAt (fun t => T (h*t)/h) Z) (𝓝[≠] 0) (𝓝 ((dt^2 - 12*dz^2)/2)) := by
++    Tendsto (densityAt (fun t => T (h * t) / h) Z) (𝓝[≠] 0) (𝓝 ((dt^2 - 12 * dz^2) / 2)) := by
+@@ -59,2 +69,2 @@
+-  have e : HasDerivAt (fun t => T (h*t)) (dt*h) 0 := by
+-    have ht' : HasDerivAt T dt (h*0) := by simpa
++  have e : HasDerivAt (fun t => T (h * t)) (dt * h) 0 := by
++    have ht' : HasDerivAt T dt (h * 0) := by simpa
+@@ -67 +77 @@
+-    (nextp - next) - (xp - x) = -h * (-(nextp - xp)/h - (-(next-x)/h)) := by
++    (nextp - next) - (xp - x) = -h * (-(nextp - xp) / h - (-(next - x) / h)) := by
+@@ -79 +89 @@
+-/-- Directed-edge energy as a function of the readouts in lattice units.
++/-- Directed - edge energy as a function of the readouts in lattice units.
+@@ -82,2 +92,2 @@
+-    ((x-prev)/h)^2/2 - (6 * ((xp-x)^2 + (x-xm)^2))/2 =
+-      ((-(x-prev)/h)^2 - 12 * (((xp-x)^2 + (x-xm)^2)/2))/2 := by
++    ((x - prev) / h)^2 / 2 - (6 * ((xp - x)^2 + (x - xm)^2)) / 2 =
++      ((-(x - prev) / h)^2 - 12 * (((xp - x)^2 + (x - xm)^2) / 2)) / 2 := by
+--- a/LeanPool/C19Gauge/BondLimit.lean
++++ b/LeanPool/C19Gauge/BondLimit.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++2ce82fd4a2d33f4f4d908b6f029d44d41c8ab724.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7 +16 @@
+-public import LeanGauge.FrameCurvature
++public import LeanPool.C19Gauge.FrameCurvature
+--- a/LeanPool/C19Gauge/C19Test.lean
++++ b/LeanPool/C19Gauge/C19Test.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++a45d64dff55ceb987c238a5996aa9732f9dd1b28.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7,2 +16,2 @@
+-public import LeanGauge.Coupling
+-public import LeanDirac.SubstrateActionVariation
++public import LeanPool.C19Gauge.Coupling
++public import LeanPool.C19Core.SubstrateActionVariation
+--- a/LeanPool/C19Gauge/Charts.lean
++++ b/LeanPool/C19Gauge/Charts.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++a45d64dff55ceb987c238a5996aa9732f9dd1b28.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7 +16 @@
+-public import LeanGauge.Frames
++public import LeanPool.C19Gauge.Frames
+--- a/LeanPool/C19Gauge/Connection.lean
++++ b/LeanPool/C19Gauge/Connection.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++a45d64dff55ceb987c238a5996aa9732f9dd1b28.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7,2 +16,2 @@
+-public import LeanGauge.Coupling
+-public import LeanGauge.Maxwell
++public import LeanPool.C19Gauge.Coupling
++public import LeanPool.C19Gauge.Maxwell
+@@ -70,2 +79,2 @@
+-    (hu : HasDerivAt u (I*q*ds*u t) t) (hf : HasDerivAt f df t)
+-    (eq : I*df = Hf + q*v*f t) :
++    (hu : HasDerivAt u (I * q * ds * u t) t) (hf : HasDerivAt f df t)
++    (eq : I * df = Hf + q * v * f t) :
+@@ -73 +82 @@
+-      I*w = u t * Hf + q*(v-ds)*(u t*f t) := by
++      I * w = u t * Hf + q * (v - ds) * (u t * f t) := by
+--- a/LeanPool/C19Gauge/Continuity.lean
++++ b/LeanPool/C19Gauge/Continuity.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++a45d64dff55ceb987c238a5996aa9732f9dd1b28.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7 +16 @@
+-public import LeanGauge.Maxwell
++public import LeanPool.C19Gauge.Maxwell
+--- a/LeanPool/C19Gauge/Coupling.lean
++++ b/LeanPool/C19Gauge/Coupling.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++a45d64dff55ceb987c238a5996aa9732f9dd1b28.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7,2 +16,2 @@
+-public import LeanGauge.Obstruction
+-public import LeanDirac.CubicalClifford
++public import LeanPool.C19Gauge.Obstruction
++public import LeanPool.LatticeDiracDerivation.CubicalClifford
+@@ -78,2 +87,2 @@
+-    (hd : Filter.Tendsto (fun n => (v n-u)/h n) Filter.atTop (nhds dv))
+-    (hl : Filter.Tendsto (fun n => (L n-1)/h n) Filter.atTop
++    (hd : Filter.Tendsto (fun n => (v n - u) / h n) Filter.atTop (nhds dv))
++    (hl : Filter.Tendsto (fun n => (L n - 1) / h n) Filter.atTop
+@@ -81 +90 @@
+-    Filter.Tendsto (fun n => (L n*v n-u)/h n) Filter.atTop
++    Filter.Tendsto (fun n => (L n*v n - u) / h n) Filter.atTop
+--- a/LeanPool/C19Gauge/CurrentComparison.lean
++++ b/LeanPool/C19Gauge/CurrentComparison.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++2ce82fd4a2d33f4f4d908b6f029d44d41c8ab724.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7 +16 @@
+-public import LeanGauge.MatterRouting
++public import LeanPool.C19Gauge.MatterRouting
+@@ -117,2 +126,2 @@
+-    (step : ∀ n, s (n+2) = advance h (c19Bond G) (s n) (s (n+1))) (n : ℕ) :
+-    ¬ ∀ x, Face.charge e h (s n) (s (n+1)) x = q * charge h (s n) (s (n+1)) x := by
++    (step : ∀ n, s (n + 2) = advance h (c19Bond G) (s n) (s (n + 1))) (n : ℕ) :
++    ¬ ∀ x, Face.charge e h (s n) (s (n + 1)) x = q * charge h (s n) (s (n + 1)) x := by
+@@ -122 +131 @@
+-    rw [p, show (0:ℕ)+1 = 1 by rfl, u]
++    rw [p, show (0:ℕ) + 1 = 1 by rfl, u]
+@@ -125 +134 @@
+-    rw [total_charge h hh (s k) (s (k+1)) (s (k+2)) (c19Bond G) (step k)]
++    rw [total_charge h hh (s k) (s (k + 1)) (s (k + 2)) (c19Bond G) (step k)]
+@@ -131 +140 @@
+-    ∃ s : ℕ → State S, (∀ n, s (n+2) = advance h (c19Bond G) (s n) (s (n+1))) ∧
++    ∃ s : ℕ → State S, (∀ n, s (n + 2) = advance h (c19Bond G) (s n) (s (n + 1))) ∧
+@@ -133 +142 @@
+-        ¬ ∀ x, Face.charge e h (s n) (s (n+1)) x = q * charge h (s n) (s (n+1)) x := by
++        ¬ ∀ x, Face.charge e h (s n) (s (n + 1)) x = q * charge h (s n) (s (n + 1)) x := by
+@@ -137 +146 @@
+-  have step (n : ℕ) : s (n+2) = advance h (c19Bond G) (s n) (s (n+1)) := rfl
++  have step (n : ℕ) : s (n + 2) = advance h (c19Bond G) (s n) (s (n + 1)) := rfl
+--- a/LeanPool/C19Gauge/Dynamics.lean
++++ b/LeanPool/C19Gauge/Dynamics.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++2ce82fd4a2d33f4f4d908b6f029d44d41c8ab724.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7,3 +16,3 @@
+-public import C19Core.Step
+-public import LeanGauge.NativeOverlap
+-public import LeanGauge.C19Test
++public import LeanPool.C19Core.Dynamics
++public import LeanPool.C19Gauge.NativeOverlap
++public import LeanPool.C19Gauge.C19Test
+@@ -62,2 +71,2 @@
+-    (step : ∀ n, s (n+2) = advance h b (s n) (s (n+1))) (n : ℕ) : InPlane (s n) := by
+-  suffices ∀ k, InPlane (s k) ∧ InPlane (s (k+1)) from (this n).1
++    (step : ∀ n, s (n + 2) = advance h b (s n) (s (n + 1))) (n : ℕ) : InPlane (s n) := by
++  suffices ∀ k, InPlane (s k) ∧ InPlane (s (k + 1)) from (this n).1
+--- a/LeanPool/C19Gauge/FaceForce.lean
++++ b/LeanPool/C19Gauge/FaceForce.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++2ce82fd4a2d33f4f4d908b6f029d44d41c8ab724.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7 +16 @@
+-public import LeanGauge.Dynamics
++public import LeanPool.C19Gauge.Dynamics
+@@ -56 +65 @@
+-    by_cases k : G.neighbor e.1 e.2 = x <;> simp [k] <;>
++    by_cases k : G.neighbor e.1 e.2 = x <;> simp only [k, ↓reduceIte] <;>
+@@ -58 +66,0 @@
+-    ring
+--- a/LeanPool/C19Gauge/FaceMaxwell.lean
++++ b/LeanPool/C19Gauge/FaceMaxwell.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++2ce82fd4a2d33f4f4d908b6f029d44d41c8ab724.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7 +16 @@
+-public import LeanGauge.FaceForce
++public import LeanPool.C19Gauge.FaceForce
+@@ -21,0 +31 @@
++/-- Forward coordinate difference. -/
+@@ -22,0 +33 @@
++/-- Backward coordinate difference. -/
+@@ -24,0 +36 @@
++/-- Sum of centered coordinate second differences. -/
+@@ -26,0 +39 @@
++/-- Backward face divergence. -/
+@@ -32,0 +46 @@
++/-- Negative temporal difference quotient of the real face field. -/
+@@ -34 +48 @@
+-  -(A t i x - A s i x)/h
++  -(A t i x - A s i x) / h
+@@ -38,0 +53 @@
++/-- Backward spatial curl of the magnetic readout. -/
+@@ -49 +64 @@
+-    (B e t i j x - B e s i j x)/h =
++    (B e t i j x - B e s i j x) / h =
+@@ -90 +105 @@
+-    (electric h s t j x - electric h p s j x)/h =
++    (electric h s t j x - electric h p s j x) / h =
+@@ -92 +107 @@
+-  have hstep : A t j x = 2*A s j x - A p j x + h^2 * A (acceleration s (c19Bond G)) j x := by
++  have hstep : A t j x = 2 * A s j x - A p j x + h^2 * A (acceleration s (c19Bond G)) j x := by
+@@ -102,2 +117,2 @@
+-    (charge e h s t x - charge e h p s x)/h + divergence e (current e G s) x = 0 := by
+-  have eq : (charge e h s t x - charge e h p s x)/h + divergence e (current e G s) x =
++    (charge e h s t x - charge e h p s x) / h + divergence e (current e G s) x = 0 := by
++  have eq : (charge e h s t x - charge e h p s x) / h + divergence e (current e G s) x =
+@@ -110 +125 @@
+-    linear_combination ampere e G h hh p s t step i x - ampere e G h hh p s t step i (x-e i)
++    linear_combination ampere e G h hh p s t step i x - ampere e G h hh p s t step i (x - e i)
+--- a/LeanPool/C19Gauge/FrameCurvature.lean
++++ b/LeanPool/C19Gauge/FrameCurvature.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++2ce82fd4a2d33f4f4d908b6f029d44d41c8ab724.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7 +16 @@
+-public import LeanGauge.NativeConnection
++public import LeanPool.C19Gauge.NativeConnection
+@@ -20 +29 @@
+-The equal mixed derivatives m,n cancel. The unit-path theorem identifies the
++The equal mixed derivatives m,n cancel. The unit - path theorem identifies the
+@@ -54 +63 @@
+-/-- Four-dimensional Pfaffian vanishes for a single normalized complex pair. -/
++/-- Four - dimensional Pfaffian vanishes for a single normalized complex pair. -/
+--- a/LeanPool/C19Gauge/Frames.lean
++++ b/LeanPool/C19Gauge/Frames.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++a45d64dff55ceb987c238a5996aa9732f9dd1b28.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7 +16 @@
+-public import LeanGauge.Hopf
++public import LeanPool.C19Gauge.Hopf
+@@ -62,0 +72,2 @@
++/-- Closed frame transport specializes the noncommutative telescoping identity
++in Mathlib's `List.prod_range_div'` to the walk convention used here. -/
+--- a/LeanPool/C19Gauge/Hopf.lean
++++ b/LeanPool/C19Gauge/Hopf.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++a45d64dff55ceb987c238a5996aa9732f9dd1b28.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7 +16 @@
+-public import LeanDirac.ComplexStructureSelection
++public import LeanPool.LatticeDiracDerivation.ComplexStructureSelection
+--- a/LeanPool/C19Gauge/Longitudinal.lean
++++ b/LeanPool/C19Gauge/Longitudinal.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++2ce82fd4a2d33f4f4d908b6f029d44d41c8ab724.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7 +16 @@
+-public import LeanGauge.StencilLimit
++public import LeanPool.C19Gauge.StencilLimit
+@@ -18 +27 @@
+-/-- A two-site periodic length in each direction. -/
++/-- A two - site periodic length in each direction. -/
+@@ -24 +33 @@
+-/-- A longitudinal sign texture. No propagating-wave assumption is made. -/
++/-- A longitudinal sign texture. No propagating - wave assumption is made. -/
+--- a/LeanPool/C19Gauge/MatterParity.lean
++++ b/LeanPool/C19Gauge/MatterParity.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++2ce82fd4a2d33f4f4d908b6f029d44d41c8ab724.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7 +16 @@
+-public import LeanGauge.CurrentComparison
++public import LeanPool.C19Gauge.CurrentComparison
+@@ -39,2 +48,2 @@
+-  simp [stateLine, mirror, c3Line, c3Add, c3ScaleReal]
+-  exact ⟨rfl, rfl⟩
++  apply congrArg₂ State.mk <;> funext x i <;>
++    simp [stateLine, mirror, c3Line, c3Add, c3ScaleReal]
+@@ -79,2 +88 @@
+-    simp [mirror, probe]
+-    exact ⟨rfl, rfl⟩
++    apply congrArg₂ State.mk <;> funext y i <;> simp [probe]
+--- a/LeanPool/C19Gauge/MatterPhase.lean
++++ b/LeanPool/C19Gauge/MatterPhase.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++2ce82fd4a2d33f4f4d908b6f029d44d41c8ab724.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7,2 +16,2 @@
+-public import LeanGauge.Longitudinal
+-public import LeanGauge.Source
++public import LeanPool.C19Gauge.Longitudinal
++public import LeanPool.C19Gauge.Source
+@@ -29 +38 @@
+-/-- Time-link charge for the centered update. -/
++/-- Time - link charge for the centered update. -/
+@@ -49,2 +58,2 @@
+-      ((v-u) * star (y * Complex.I * v - x * Complex.I * u)).re =
+-        (y-x) * cross u v := by
++      ((v - u) * star (y * Complex.I * v - x * Complex.I * u)).re =
++        (y - x) * cross u v := by
+--- a/LeanPool/C19Gauge/MatterRouting.lean
++++ b/LeanPool/C19Gauge/MatterRouting.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++2ce82fd4a2d33f4f4d908b6f029d44d41c8ab724.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7 +16 @@
+-public import LeanGauge.Noether
++public import LeanPool.C19Gauge.Noether
+@@ -31,0 +41 @@
++/-- Signed face contributions of one coordinate segment. -/
+@@ -53,0 +64 @@
++/-- Endpoint after the three coordinate segments. -/
+@@ -59 +70 @@
+-  have add (u v : Fin 3 → S → ℝ) : Face.divergence e (u+v) x =
++  have add (u v : Fin 3 → S → ℝ) : Face.divergence e (u + v) x =
+@@ -106 +117 @@
+-      (Face.charge e h p s x - q * charge h p s x))/h =
++      (Face.charge e h p s x - q * charge h p s x)) / h =
+--- a/LeanPool/C19Gauge/Maxwell.lean
++++ b/LeanPool/C19Gauge/Maxwell.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++a45d64dff55ceb987c238a5996aa9732f9dd1b28.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7 +16 @@
+-public import LeanDirac.Foundation
++public import LeanPool.C19Core.Foundation
+@@ -79 +88 @@
+-      simp [divergenceTerm, field]
++      simp only [↓reduceIte, divergenceTerm, field, sub_self, zero_div, mul_zero]
+--- a/LeanPool/C19Gauge/NativeConnection.lean
++++ b/LeanPool/C19Gauge/NativeConnection.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++2ce82fd4a2d33f4f4d908b6f029d44d41c8ab724.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7 +16 @@
+-public import LeanGauge.Amplitude
++public import LeanPool.C19Gauge.Amplitude
+@@ -52 +61 @@
+-/-- No exponential link is assumed. The raw overlap supplies the first-order term. -/
++/-- No exponential link is assumed. The raw overlap supplies the first - order term. -/
+--- a/LeanPool/C19Gauge/NativeOverlap.lean
++++ b/LeanPool/C19Gauge/NativeOverlap.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++a45d64dff55ceb987c238a5996aa9732f9dd1b28.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7,2 +16,2 @@
+-public import LeanGauge.Projected
+-public import LeanGauge.Obstruction
++public import LeanPool.C19Gauge.Projected
++public import LeanPool.C19Gauge.Obstruction
+@@ -60,2 +69,7 @@
+-  simp [exteriorAreaBond, polarized, density, difference, wedge, Fin.sum_univ_succ]
+-  rw [component_energy, component_energy, overlap_pair]
++  have expand : exteriorAreaBond 19 (polarized p u) e = e.weight / (2 * 19 ^ 2) *
++      (Complex.normSq (19 * readK (p e.target) * u e.target -
++        19 * readK (p e.source) * u e.source) +
++       Complex.normSq (19 * second (p e.target) * u e.target -
++        19 * second (p e.source) * u e.source)) := by
++    simp [exteriorAreaBond, polarized, density, difference, wedge, Fin.sum_univ_succ]
++  rw [expand, component_energy, component_energy, overlap_pair]
+--- a/LeanPool/C19Gauge/Noether.lean
++++ b/LeanPool/C19Gauge/Noether.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++2ce82fd4a2d33f4f4d908b6f029d44d41c8ab724.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7 +16 @@
+-public import LeanGauge.MatterPhase
++public import LeanPool.C19Gauge.MatterPhase
+@@ -68 +77 @@
+-  have add (u w : S → C3) : variation s b (u+w) = variation s b u + variation s b w := by
++  have add (u w : S → C3) : variation s b (u + w) = variation s b u + variation s b w := by
+@@ -83 +92 @@
+-    (charge h s t x - charge h p s x)/h + outward s b x = 0 := by
++    (charge h s t x - charge h p s x) / h + outward s b x = 0 := by
+@@ -101 +110,2 @@
+-  have sum := Finset.sum_congr (show (Finset.univ : Finset S) = Finset.univ from rfl) (fun x _ => continuity h hh p s t b step x)
++  have sum := Finset.sum_congr (show (Finset.univ : Finset S) = Finset.univ from rfl)
++    (fun x _ => continuity h hh p s t b step x)
+--- a/LeanPool/C19Gauge/Nontrivial.lean
++++ b/LeanPool/C19Gauge/Nontrivial.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++a45d64dff55ceb987c238a5996aa9732f9dd1b28.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7 +16 @@
+-public import LeanGauge.Charts
++public import LeanPool.C19Gauge.Charts
+--- a/LeanPool/C19Gauge/Obstruction.lean
++++ b/LeanPool/C19Gauge/Obstruction.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++a45d64dff55ceb987c238a5996aa9732f9dd1b28.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7 +16 @@
+-public import LeanDirac.SubstrateAction
++public import LeanPool.C19Core.SubstrateAction
+--- a/LeanPool/C19Gauge/Projected.lean
++++ b/LeanPool/C19Gauge/Projected.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++a45d64dff55ceb987c238a5996aa9732f9dd1b28.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7,2 +16,2 @@
+-public import LeanGauge.Frames
+-public import LeanGauge.Coupling
++public import LeanPool.C19Gauge.Frames
++public import LeanPool.C19Gauge.Coupling
+--- a/LeanPool/C19Gauge/SmoothLimit.lean
++++ b/LeanPool/C19Gauge/SmoothLimit.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++a45d64dff55ceb987c238a5996aa9732f9dd1b28.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7 +16 @@
+-public import LeanGauge.Maxwell
++public import LeanPool.C19Gauge.Maxwell
+--- a/LeanPool/C19Gauge/Source.lean
++++ b/LeanPool/C19Gauge/Source.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++a45d64dff55ceb987c238a5996aa9732f9dd1b28.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7,2 +16,2 @@
+-public import LeanGauge.Connection
+-public import LeanGauge.C19Test
++public import LeanPool.C19Gauge.Connection
++public import LeanPool.C19Gauge.C19Test
+--- a/LeanPool/C19Gauge/Split.lean
++++ b/LeanPool/C19Gauge/Split.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++2ce82fd4a2d33f4f4d908b6f029d44d41c8ab724.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7 +16 @@
+-public import LeanGauge.Amplitude
++public import LeanPool.C19Gauge.Amplitude
+@@ -43 +52 @@
+-  rp - 2*r + rm = h^2 * c3RealPair a z +
++  rp - 2 * r + rm = h^2 * c3RealPair a z +
+@@ -51 +60 @@
+-/-- Joint equivalence, without a small-angle approximation or division by the spacing. -/
++/-- Joint equivalence, without a small - angle approximation or division by the spacing. -/
+@@ -58 +67 @@
+-    have e : rp * c3RealPair zp z + rm * c3RealPair zm z = 2*r + h^2 * c3RealPair a z := by
++    have e : rp * c3RealPair zp z + rm * c3RealPair zm z = 2 * r + h^2 * c3RealPair a z := by
+@@ -65 +74 @@
+-        fun i => ((2*r : ℝ) : ℂ) * z i + ((h^2 : ℝ) : ℂ) * a i := by
++        fun i => ((2 * r : ℝ) : ℂ) * z i + ((h^2 : ℝ) : ℂ) * a i := by
+--- a/LeanPool/C19Gauge/SquareEnergy.lean
++++ b/LeanPool/C19Gauge/SquareEnergy.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++2ce82fd4a2d33f4f4d908b6f029d44d41c8ab724.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7 +16 @@
+-public import LeanGauge.Amplitude
++public import LeanPool.C19Gauge.Amplitude
+--- a/LeanPool/C19Gauge/StencilLimit.lean
++++ b/LeanPool/C19Gauge/StencilLimit.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++2ce82fd4a2d33f4f4d908b6f029d44d41c8ab724.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7,2 +16,2 @@
+-public import LeanGauge.FaceMaxwell
+-public import LeanGauge.AxialLimit
++public import LeanPool.C19Gauge.FaceMaxwell
++public import LeanPool.C19Gauge.AxialLimit
+@@ -48 +57 @@
+-  rw [expand19 (fun w i j k => w/2 * (a*i + b*j + c*k)^2)]
++  rw [expand19 (fun w i j k => w / 2 * (a * i + b * j + c * k)^2)]
+@@ -58 +67 @@
+-      ((f n t - f n 0)/t)^2) (𝓝[≠] 0) (𝓝 (6 * (a^2 + b^2 + c^2))) := by
++      ((f n t - f n 0) / t)^2) (𝓝[≠] 0) (𝓝 (6 * (a^2 + b^2 + c^2))) := by
+@@ -70 +79 @@
+-    let D := fun x : ℝ => 2*(x-1)
++    let D := fun x : ℝ => 2 * (x - 1)
+@@ -84 +93 @@
+-    Tendsto (fun t => 2*t^2*(a t*b t + a t*c t + b t*c t)) (𝓝[≠] 0) (𝓝 0) := by
++    Tendsto (fun t => 2 * t^2 * (a t * b t + a t * c t + b t * c t)) (𝓝[≠] 0) (𝓝 0) := by
+--- a/LeanPool/C19Gauge/TimeCharge.lean
++++ b/LeanPool/C19Gauge/TimeCharge.lean
+@@ -2 +2,2 @@
+-Copyright (c) 2026 G. D. Partin.
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
+@@ -4,0 +6,8 @@
++
++/-
++Adapted from gpartin/LeanGaugeDerivation at commit
++2ce82fd4a2d33f4f4d908b6f029d44d41c8ab724.
++The upstream source is licensed under the MIT License and is used here under
++the permission granted by that license.
++-/
++
+@@ -7 +16 @@
+-public import LeanGauge.MatterParity
++public import LeanPool.C19Gauge.MatterParity
+@@ -22 +31 @@
+-        ((stateLine s ⟨rotation s b,0⟩ t).psi x)) / (2*h))
++        ((stateLine s ⟨rotation s b,0⟩ t).psi x)) / (2 * h))
+@@ -38 +47 @@
+-  have der := (density_quadratic_line_hasDerivAt d v c3Zero).div_const (2*h)
++  have der := (density_quadratic_line_hasDerivAt d v c3Zero).div_const (2 * h)
