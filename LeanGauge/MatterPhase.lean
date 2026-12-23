@@ -6,6 +6,7 @@ module
 
 public import LeanGauge.Longitudinal
 public import LeanGauge.Source
+public import C19Core.BondCurrent
 
 /-! # Native matter phase symmetry and current -/
 
@@ -24,7 +25,12 @@ def cross (u v : ℂ) : ℝ := (star u * v).im
 
 /-- Outward flux of one directed action term. Its reverse is counted separately. -/
 def flux (s : State S) (e : Bond S) :=
-  -(e.weight / 19^2) * ∑ i, cross (area s i e.source) (area s i e.target)
+  LeanDirac.directedActionFlux s e
+
+/-- Compatibility formula for the established Gauge current interface. -/
+theorem flux_eq_sum (s : State S) (e : Bond S) :
+    flux s e =
+      -(e.weight / 19^2) * ∑ i, cross (area s i e.source) (area s i e.target) := rfl
 
 /-- Time-link charge for the centered update. -/
 def charge (h : ℝ) (s t : State S) (x : S) :=
@@ -35,7 +41,7 @@ theorem link_response (s : State S) (e : Bond S) :
   have aux (u v : ℂ) : response u v 1 = -2 * cross u v := by
     simp [response, cross, Complex.mul_im]
     ring
-  simp only [bondCurrent, one_mul, aux, flux, ← Finset.mul_sum]
+  simp only [bondCurrent, one_mul, aux, flux_eq_sum, ← Finset.mul_sum]
   ring
 
 private theorem spin_wedge (s : State S) (a : S → ℝ) (x : S) (i : Fin 3) :
@@ -55,7 +61,7 @@ theorem bond_rotation (s : State S) (a : S → ℝ) (e : Bond S) :
   change e.weight / 19^2 * (∑ i, ((area s i e.target - area s i e.source) *
       star (a e.target * Complex.I * area s i e.target -
         a e.source * Complex.I * area s i e.source)).re) = _
-  simp only [aux, ← Finset.mul_sum, flux]
+  simp only [aux, ← Finset.mul_sum, flux_eq_sum]
   ring
 
 variable [Fintype S] [Fintype E]
