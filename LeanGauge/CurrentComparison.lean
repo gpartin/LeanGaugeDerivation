@@ -39,7 +39,7 @@ theorem global_obstruction (e : Face.Steps S) (h q : ℝ) (hq : q ≠ 0) (s t : 
 omit [AddCommGroup S] [Fintype S] in
 theorem vacuum_flux (s : State S) (matter : ∀ x, s.psi x = 0) (b : Bond S) :
     flux s b = 0 := by
-  simp [flux, area, matter, wedge, Fin.sum_univ_succ, cross]
+  simp [flux_eq_sum, area, matter, wedge, Fin.sum_univ_succ, cross]
 
 /-- Both current and charge agree trivially in the transverse vacuum preparation. -/
 theorem light_agreement (e : Face.Steps S) (G : C19Lattice S) (h : ℝ) (s t : State S)
@@ -70,7 +70,7 @@ theorem uniform_flux (u : ℝ) (b : Bond S) : flux (uniformPair S 19 u) b = 0 :=
   have self (z : ℂ) : cross z z = 0 := by
     simp [cross, Complex.mul_im]
     ring
-  simp only [flux, same, self, Finset.sum_const_zero, mul_zero]
+  simp only [flux_eq_sum, same, self, Finset.sum_const_zero, mul_zero]
 
 /-- The independent face current measures the radial reaction even on uniform data. -/
 theorem uniform_response (e : Face.Steps S) (G : C19Lattice S) (u : ℝ) (x : S) :

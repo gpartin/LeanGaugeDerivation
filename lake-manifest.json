@@ -17,8 +17,8 @@
     {
       "type": "git",
       "url": "https://github.com/gpartin/C19Core.git",
-      "rev": "256162ba4119650411258c4776638458ad21a481",
-      "inputRev": "256162ba4119650411258c4776638458ad21a481",
+      "rev": "5c23753dadeb219dffe2400efdf8a5ca8737bae4",
+      "inputRev": "5c23753dadeb219dffe2400efdf8a5ca8737bae4",
       "subDir": null,
       "scope": "",
       "inherited": false,
