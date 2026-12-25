@@ -10,3 +10,14 @@ repository-code: "https://github.com/gpartin/LeanGaugeDerivation"
 keywords:
   - "Lean 4"
   - "formal verification"
+preferred-citation:
+  type: report
+  title: 'Two conserved currents on the C19 lattice: Matter phase and the effective
+    Maxwell source'
+  authors:
+  - family-names: Partin
+    given-names: Greg D.
+    orcid: https://orcid.org/0009-0004-0327-6528
+  year: 2026
+  doi: 10.5281/zenodo.25253249
+  url: https://doi.org/10.5281/zenodo.25253249
