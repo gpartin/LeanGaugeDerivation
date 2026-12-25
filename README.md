@@ -1,5 +1,13 @@
 # The Dirac cube, local frames and the gauge-field question
 
+## Research paper
+
+Greg D. Partin (2026). *Two conserved currents on the C19 lattice: Matter phase and the effective Maxwell source*. Zenodo. [DOI 10.5281/zenodo.25253249](https://doi.org/10.5281/zenodo.25253249). [Download paper (PDF)](paper/two-currents.pdf).
+
+The paper records the native matter-phase and effective face-source comparison at upstream commit e48eb1187de34bd8cd3a44634bce118365b20ee6 (merged into the existing Dirac project by [LeanPool PR #1376](https://github.com/LeanPool/lean-pool/pull/1376)). It does not identify physical electric charge.
+
+The archived paper is reproduced unchanged under its [paper-specific license](paper/NOTICE.md). The repository code retains its own license.
+
 **What does the original action supply?** On a specified polarized family the
 original C19 wedge energy contains a complex overlap. Its magnitude can vanish.
 Normalizing the overlap on nonzero edges gives an example with a nontrivial
