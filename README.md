@@ -32,6 +32,14 @@ Conjugation reverses the first and preserves the second. On a closed
 periodic grid a nonzero total matter charge is a separate obstruction.
 The results leave the physical identification of electric charge open.
 
+## Operational charge extension
+
+`LeanGauge/OperationalCharge.lean` packages the native phase charge as an
+explicit regional detector readout. It proves the exact finite-region balance
+between charge change and the measured outward flux, together with the closed-
+detector conservation law. This strengthens the operational interface without
+claiming that the readout is SI electric charge or adding a gauge field.
+
 The original C19 light-wave calculation uses a transverse vacuum launch.
 The [comparison](FACE_FIELDS.md) records the exact LeanPool revision,
 the different preparations and the role of each added assumption.

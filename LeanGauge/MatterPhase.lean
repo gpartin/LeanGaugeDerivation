@@ -7,6 +7,7 @@ module
 public import LeanGauge.Longitudinal
 public import LeanGauge.Source
 public import C19Core.MatterCharge
+public import C19Core.BondCurrent
 
 /-! Gauge comparisons consume the native phase-charge chain from C19Core. -/
 
@@ -15,6 +16,11 @@ namespace LeanGauge.Matter
 open LeanDirac
 noncomputable section
 variable {S E : Type}
+
+/-- Compatibility formula for the established Gauge current interface. -/
+theorem flux_eq_sum (s : State S) (e : Bond S) :
+    flux s e =
+      -(e.weight / 19^2) * ∑ i, cross (area s i e.source) (area s i e.target) := rfl
 
 theorem link_response (s : State S) (e : Bond S) :
     bondCurrent 19 s e (fun _ _ => 1) 1 = flux s e := by
