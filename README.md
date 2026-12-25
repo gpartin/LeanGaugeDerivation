@@ -39,8 +39,10 @@ the different preparations and the role of each added assumption.
 ## Shared dynamics
 
 C19Core.Step supplies the unrestricted coordinate probes, force, acceleration
-and centered step. The polarization, phase symmetry and charge proofs remain
-in LeanGauge. The original theorem and namespace names are unchanged.
+and centered step. C19Core.MatterCharge now supplies the native matter phase
+current, local continuity and total conservation. LeanGauge retains the gauge
+response comparisons and phase-symmetry interpretation. The charge theorem
+names and statements are unchanged for existing consumers.
 
 ## How this builds on LeanDiracDerivation
 

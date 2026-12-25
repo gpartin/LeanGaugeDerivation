@@ -32,7 +32,10 @@ theorem mirror_charge (s t : State S) (x : S) (h : ℝ) :
 
 theorem mirror_flux (s : State S) (b : Bond S) :
     flux (mirror s) b = -flux s b := by
-  simp only [flux, reflect_wedge, reflect_cross, Finset.sum_neg_distrib, mul_neg]
+  have reflected (i : Fin 3) (x : S) :
+      nativeArea (mirror s) i x = star (nativeArea s i x) := by
+    simpa only [nativeArea, area] using reflect_wedge s x i
+  simp only [flux, reflected, reflect_cross, Finset.sum_neg_distrib, mul_neg]
 
 private theorem reflect_line (s v : State S) (t : ℝ) :
     stateLine (mirror s) (mirror v) t = mirror (stateLine s v t) := by

@@ -39,7 +39,7 @@ theorem global_obstruction (e : Face.Steps S) (h q : ℝ) (hq : q ≠ 0) (s t : 
 omit [AddCommGroup S] [Fintype S] in
 theorem vacuum_flux (s : State S) (matter : ∀ x, s.psi x = 0) (b : Bond S) :
     flux s b = 0 := by
-  simp [flux, area, matter, wedge, Fin.sum_univ_succ, cross]
+  simp [flux, nativeArea, matter, wedge, Fin.sum_univ_succ, cross]
 
 /-- Both current and charge agree trivially in the transverse vacuum preparation. -/
 theorem light_agreement (e : Face.Steps S) (G : C19Lattice S) (h : ℝ) (s t : State S)
@@ -65,8 +65,8 @@ theorem light_agreement (e : Face.Steps S) (G : C19Lattice S) (h : ℝ) (s t : S
 omit [AddCommGroup S] [Fintype S] in
 /-- Uniform matter at the vacuum radius has no phase transport. -/
 theorem uniform_flux (u : ℝ) (b : Bond S) : flux (uniformPair S 19 u) b = 0 := by
-  have same (i : Fin 3) : area (uniformPair S 19 u) i b.target =
-      area (uniformPair S 19 u) i b.source := rfl
+  have same (i : Fin 3) : nativeArea (uniformPair S 19 u) i b.target =
+      nativeArea (uniformPair S 19 u) i b.source := rfl
   have self (z : ℂ) : cross z z = 0 := by
     simp [cross, Complex.mul_im]
     ring
