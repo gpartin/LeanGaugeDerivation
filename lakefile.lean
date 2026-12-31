@@ -6,6 +6,6 @@ package LeanGaugeDerivation
 @[default_target]
 lean_lib LeanGauge
 
-require C19Core from git "https://github.com/gpartin/C19Core.git" @ "f7362a7c68a21b913292f2d4fd2f2abb8a95f629"
+require C19Core from git "https://github.com/gpartin/C19Core.git" @ "0604380407f4bf6806e378802ae226bcc0826383"
 
-require LeanDiracDerivation from git "https://github.com/gpartin/LeanDiracDerivation.git" @ "75718806f18c53429acbafd907627b794a8ea7ce"
+require LeanDiracDerivation from git "https://github.com/gpartin/LeanDiracDerivation.git" @ "2f6c5c4ba171ca7acf96c89e79a9ff3a8f90a2d2"
