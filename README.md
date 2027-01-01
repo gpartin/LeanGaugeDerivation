@@ -241,3 +241,11 @@ See [third-party attribution](NOTICE.md).
 This research extension was developed with AI assistance under Greg Partin's direction.
 
 [Support independent mathematical research](https://emergentphysicslab.com/sponsor)
+
+## Independent graph-cohomology comparison
+
+`LeanGauge.TauCetiHolonomy` maps each nonzero actual projected quaternion overlap to Mathlib's `Circle`. On a supplied simple graph whose darts have nonzero overlaps, reversing the ordered pair inverts the link, so these links form a genuine `SimpleGraph.oneCochains Circle` of the independently implemented Tau Ceti graph-cohomology library. The order convention is the source/target label pair of the overlap, although the native projected overlap transports the second frame toward the first.
+
+Native right frame phases multiply this cochain by Tau Ceti's vertex coboundary, preserving its `FirstCohomology` class and all closed-walk holonomies. The three nonidentity links of the existing curved square give a concrete closed walk with nonidentity holonomy; the independent holonomy criterion then proves its graph cohomology class nontrivial. This is an exact projected U(1) link/readout result on nondegenerate edges, not full local gauge symmetry of the raw action, arbitrary placement on zero-overlap edges, non-Abelian gauge dynamics, or experimental validation. The independent existing Physlib comparison remains unchanged.
+
+Independent source: Tau Ceti's `Combinatorics.SimpleGraph.Cohomology.Holonomy`, pin `8da081f38942c3b2b4930ac863f772106d6ef9d8`, with identical existing Mathlib/dependency closure `b19a33db3379b26e9dd8e640ee93c4f0548fca0a`. Native endpoints reuse the existing `LeanGauge.Projected` theorems rather than assuming a separate link law.

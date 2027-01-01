@@ -16,3 +16,5 @@ public import LeanGauge.BondLimit
 public import LeanGauge.TimeCharge
 public import LeanGauge.OperationalCharge
 public import LeanGauge.PhyslibComparison
+
+public import LeanGauge.TauCetiHolonomy
