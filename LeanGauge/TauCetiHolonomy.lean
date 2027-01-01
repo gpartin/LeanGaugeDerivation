@@ -23,7 +23,7 @@ theorem overlap_reverse (p q : Q) : overlap q p = conj (overlap p q) := by
     _ = conj (overlap p q) := hr _
 
 theorem projected_reverse (p q : Q) : projected q p = conj (projected p q) := by
-  simp only [projected, phaseOf, overlap_reverse p q, Complex.norm_conj, map_div0,
+  simp only [projected, phaseOf, overlap_reverse p q, Complex.norm_conj, map_div₀,
     Complex.conj_ofReal]
 
 /-- Only nonzero native overlaps give links in Mathlib's independent unit circle. -/
@@ -75,12 +75,9 @@ theorem native_phase_coboundary {V : Type*} (G : SimpleGraph V) (f u : V → Q)
       nativeCochain G f h * G.coboundary Circle (fun v => phaseCircle (u v) (hu v)) := by
   apply Subtype.ext
   funext d
-  change circleLink (f d.fst * u d.fst) (f d.snd * u d.snd)
-      (rotated_nonzero G f u hu h d) =
-    circleLink (f d.fst) (f d.snd) (h d) *
-      (phaseCircle (u d.snd) (hu d.snd) / phaseCircle (u d.fst) (hu d.fst))
+  rw [Subgroup.coe_mul, Pi.mul_apply, SimpleGraph.coboundary_apply]
   apply Circle.ext
-  simp only [coe_circleLink, Circle.coe_mul, div_eq_mul_inv, Circle.coe_inv_eq_conj,
+  simp only [coe_nativeCochain, Circle.coe_mul, div_eq_mul_inv, Circle.coe_inv_eq_conj,
     coe_phaseCircle]
   rw [projected_covariant _ _ _ _ (hu d.fst) (hu d.snd)]
   ring
