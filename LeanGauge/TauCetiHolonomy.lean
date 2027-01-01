@@ -23,7 +23,7 @@ theorem overlap_reverse (p q : Q) : overlap q p = conj (overlap p q) := by
     _ = conj (overlap p q) := hr _
 
 theorem projected_reverse (p q : Q) : projected q p = conj (projected p q) := by
-  simp only [projected, phaseOf, overlap_reverse p q, Complex.norm_conj, map_div,
+  simp only [projected, phaseOf, overlap_reverse p q, Complex.norm_conj, map_div0,
     Complex.conj_ofReal]
 
 /-- Only nonzero native overlaps give links in Mathlib's independent unit circle. -/
@@ -38,6 +38,7 @@ The graph and frame assignment are supplied; zero overlaps never acquire a phase
 def nativeCochain {V : Type*} (G : SimpleGraph V) (f : V → Q)
     (h : ∀ d : G.Dart, overlap (f d.fst) (f d.snd) ≠ 0) : G.oneCochains Circle :=
   ⟨fun d => circleLink (f d.fst) (f d.snd) (h d), by
+    apply SimpleGraph.mem_oneCochains_iff.mpr
     intro d
     apply Circle.ext
     change projected (f d.snd) (f d.fst) =
