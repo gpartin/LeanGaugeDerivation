@@ -102,3 +102,9 @@ import LeanGauge.EnvironmentAudit
 #print axioms LeanGauge.PhyslibComparison.external_change_basis
 #print axioms LeanGauge.PhyslibComparison.open_chain
 #print axioms LeanGauge.PhyslibComparison.curved_loop_not_flattened
+
+#print axioms LeanGauge.TauCetiHolonomy.native_phase_coboundary
+#print axioms LeanGauge.TauCetiHolonomy.native_phase_class_invariant
+#print axioms LeanGauge.TauCetiHolonomy.native_phase_closed_holonomy
+#print axioms LeanGauge.TauCetiHolonomy.curved_holonomy_nonidentity
+#print axioms LeanGauge.TauCetiHolonomy.curved_class_nontrivial
