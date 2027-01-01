@@ -98,3 +98,7 @@ import LeanGauge.EnvironmentAudit
 #print axioms LeanGauge.Matter.face_even
 #print axioms LeanGauge.Matter.routed_odd
 #print axioms LeanGauge.Matter.paired_obstruction
+
+#print axioms LeanGauge.PhyslibComparison.external_change_basis
+#print axioms LeanGauge.PhyslibComparison.open_chain
+#print axioms LeanGauge.PhyslibComparison.curved_loop_not_flattened
