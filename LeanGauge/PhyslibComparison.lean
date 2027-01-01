@@ -17,7 +17,7 @@ open LatticeQFT.WilsonLoop
 
 abbrev U1 := GlobalGaugeGroup.U1.toSubgroup
 
-private theorem mem_unitary_of_norm_one (z : ℂ) (hz : ‖z‖ = 1) : z ∈ unitary ℂ := by
+theorem mem_unitary_of_norm_one (z : ℂ) (hz : ‖z‖ = 1) : z ∈ unitary ℂ := by
   apply Unitary.mem_iff_self_mul_star.mpr
   change z * conj z = 1
   rw [Complex.mul_conj, ← Complex.sq_norm, hz]
@@ -60,7 +60,7 @@ theorem external_change_basis (p q u v : Q) (hu : Phase u) (hv : Phase v)
     intro hz
     have he : projected (p*u) (q*v) = 0 := by simp [projected, phaseOf, hz]
     have hn := congrArg norm (he.symm.trans hcov)
-    simp [norm_mul, Complex.norm_conj, phase_norm hu, phase_norm hv, unit_projected h] at hn
+    simp [phase_norm hu, phase_norm hv, unit_projected h] at hn
   refine ⟨ht, scalarRead_injective ?_⟩
   simpa only [read_link, changeBasis, read_mul, read_inv, read_phase] using hcov
 
@@ -111,8 +111,7 @@ theorem curved_loop_not_flattened (a b c : U1) :
   have h := triangleChangeBasis a b c firstLink secondLink thirdLink
   rw [h₁, h₂, h₃, mul_one, mul_one] at h
   have hh := congrArg (fun v : U1 => a*v*a⁻¹) h.symm
-  simp only [mul_assoc, mul_inv_cancel_left, inv_mul_cancel_right, mul_one,
-    one_mul] at hh
-  exact native_loop_nonidentity hh.symm
+  apply native_loop_nonidentity
+  simpa [mul_assoc] using hh
 
 end LeanGauge.PhyslibComparison
